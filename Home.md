@@ -1,1 +1,9 @@
-Welcome to the coffee-jvm wiki!
+## TODOs
+* Choose a sexier name (Wikipedia's [List of Coffee Beverages](http://en.wikipedia.org/wiki/List_of_coffee_beverages), and the pages it links to, might provide some ideas)
+* Everything else
+
+## Useful Links
+* [JVM Opcodes](http://java.sun.com/docs/books/jvms/second_edition/html/Mnemonics.doc.html)
+* [.class file spec](http://java.sun.com/docs/books/jvms/second_edition/html/ClassFile.doc.html)
+* [Wikipedia's .class file page](http://en.wikipedia.org/wiki/Java_class_file)
+* [High-level overview of how the JVM works](http://www.ibm.com/developerworks/ibm/library/it-haggar_bytecode/)
