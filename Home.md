@@ -1,5 +1,6 @@
 ## TODOs
 * Choose a sexier name (Wikipedia's [List of Coffee Beverages](http://en.wikipedia.org/wiki/List_of_coffee_beverages), and the pages it links to, might provide some ideas)
+* Write the one page tech report (due Wednesday 2/22)
 * Everything else
 
 ## Useful Links
