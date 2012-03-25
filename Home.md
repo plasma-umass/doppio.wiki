@@ -1,9 +1,5 @@
 ## TODOs
-* Choose a sexier name (Wikipedia's [List of Coffee Beverages](http://en.wikipedia.org/wiki/List_of_coffee_beverages), and the pages it links to, might provide some ideas)
-  * There _has_ to be a pun on coffee and java. It's a requirement.
-* Write the one page tech report (due Wednesday 2/22)
-  * Assuming we're not doing the thing in Word, let's check the file in here in a separate 'bare' branch (like `gh-pages`).
-* Everything else
+* Fix the links below to point to Oracle's new URLs
 
 ## Useful Links
 * [JVM Opcodes](http://java.sun.com/docs/books/jvms/second_edition/html/Mnemonics.doc.html) ([with details](http://docs.oracle.com/javase/specs/jvms/se5.0/html/Instructions2.doc.html))
