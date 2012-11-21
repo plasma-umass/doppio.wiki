@@ -1,6 +1,3 @@
-## TODOs
-* Fix the links below to point to Oracle's new URLs
-
 ## Useful Links
 * [JVM Opcodes](http://docs.oracle.com/javase/specs/jvms/se5.0/html/Instructions2.doc.html)
 * [.class file spec](http://docs.oracle.com/javase/specs/jvms/se5.0/html/ClassFile.doc.html)
