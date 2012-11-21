@@ -6,4 +6,5 @@
 
 ## Tracing Hotspot Execution
 
-* Download the debug build [here](http://download.java.net/jdk6/6u25/promoted/b03/index.html) and run with `-XX:+TraceBytecodes`
+* For (slow) bytecode tracing, download the debug build [here](http://download.java.net/jdk6/6u25/promoted/b03/index.html) and run with `-XX:+TraceBytecodes`
+* For faster method tracing: https://github.com/int3/dsjt
