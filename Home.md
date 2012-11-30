@@ -11,3 +11,9 @@
 * For (slow) bytecode tracing, download the debug build [here](http://download.java.net/jdk6/6u25/promoted/b03/index.html) and run with `-XX:+TraceBytecodes`
 * For faster method tracing: https://github.com/int3/dsjt
 * Of course, a debugger (like [jdb](http://docs.oracle.com/javase/1.5.0/docs/tooldocs/windows/jdb.html)) is useful too
+
+## Profiling Javascript Engines
+
+* Useful Node flags:
+    * `--trace-bailout --trace-opt --trace-deopt --code-comments` -- inspect JIT behavior
+    * `--prof` (Parse profile dump using [nprof](https://github.com/bnoordhuis/node-profiler)) -- find the most heavily-used functions
