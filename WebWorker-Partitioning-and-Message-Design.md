@@ -40,7 +40,7 @@ All messages will be in the following form:
 
 If the message does not warrant a response, there will be no `responseHandlerID` field in the JSON object. Each message type with a fixed callback will have a fixed `handlerID` (hooray magic numbers!) (magic numbers are OK as long as we call it a 'spec', right?). We will document these associations on this page.
 
-When a thread receives a message, it will look up the callback function using the `handlerID`, and will call it with two arguments: the message payload, and the `responseHandlerID` (if specified).
+When a thread receives a message, it will look up the callback function using the `handlerID`, and will call it with two arguments: the message payload, and the `responseHandlerID` (if specified). The response will be sent with the `handlerID` set to the `responseHandlerID` of the original request.
 
 ## Registering Dynamic Callbacks
 At certain points, the JVM thread will need to register a callback dynamically for certain event types. For example, the JVM will need to tell the entity responsible for message processing on its end what to do when it receives a file it requested.
