@@ -38,7 +38,7 @@ All messages will be in the following form:
   message: {payload here} }
 ```
 
-If the message does not warrant a response, there will be no `responseHandlerID` field in the JSON object. Each message type with a fixed callback will have a fixed `handlerID` (hooray magic numbers!) (magic numbers are OK as long as we call it a 'spec', right?). We will document these associations on this page.
+If the message does not warrant a response, there will be no `responseHandlerID` field in the JSON object. Each message type with a fixed callback will have a fixed `handlerID`. These fixed numbers will be determined at compile time, since the version of the JVM WebWorker and the GUI frontend will always match.
 
 When a thread receives a message, it will look up the callback function using the `handlerID`, and will call it with two arguments: the message payload, and the `responseHandlerID` (if specified). The response will be sent with the `handlerID` set to the `responseHandlerID` of the original request.
 
@@ -48,18 +48,16 @@ At certain points, the JVM thread will need to register a callback dynamically f
 To do this, the entity responsible for message processing will allow the JVM to register a callback when it sends a message with a non-fixed callback handler to the main JavaScript thread. It will store the callback into the callback table, and send the key to the JavaScript thread as the `responseHandlerID`.
 
 ## Fixed HandlerIDs
-Below, we document each fixed handler ID on the JVM and JavaScript thread side.
+Below, we document each fixed handler ID on the JVM and JavaScript thread side. The actual numerical value of the handler ID is not important, as it is determined by the order in which we specify these in (update with file later).
 
 ### Fixed JVM Handlers
 <table>
   <tr>
-    <th>HandlerID</th>
     <th>Event</th>
     <th>Description</th>
     <th>Example</th>
   </tr>
   <tr>
-    <td>1</td>
     <td>JVM Start</td>
     <td>Starts the JVM with a particular program and arguments.</td>
     <td><tt>{ handlerID:1, responseHandlerID:203, message:{ class: "classes/test/FileOps", classpath: ".:vendor/classes", args: ["arg1", "arg2"] }}</tt></td>
@@ -69,31 +67,26 @@ Below, we document each fixed handler ID on the JVM and JavaScript thread side.
 ### Fixed Main JavaScript Thread Handlers
 <table>
   <tr>
-    <th>HandlerID</th>
     <th>Event</th>
     <th>Description</th>
     <th>Example</th>
   </tr>
   <tr>
-    <td>1</td>
     <td>stdin/input prompt</td>
     <td>The JVM prompts for input. I believe this also has a cap on the number of bytes you send back; I'll update when I know for certain.</td>
     <td><tt>{ handlerID:1, responseHandlerID:34, message:{ n_bytes: 3 }}</tt></td>
   </tr>
   <tr>
-    <td>2</td>
     <td>stdout</td>
     <td>The JVM wants something to be printed to standard out.</td>
     <td><tt>{ handlerID:2, message:{ text:"Message to print goes here." }}</tt></td>
   </tr>
   <tr>
-    <td>3</td>
     <td>stderr</td>
     <td>The JVM wants something to be printed to standard error.</td>
     <td><tt>{ handlerID:3, message:{ text:"Message to print goes here." }}</tt></td>
   </tr>
   <tr>
-    <td>4</td>
     <td>node.fs.stat</td>
     <td>A call to <tt>node.fs.stat</tt>.</td>
     <td><tt>{ handlerID:4, responseHandlerID:6, message:{ path:"/home/doppio/welcome.txt" }}</tt></td>
