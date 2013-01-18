@@ -48,7 +48,7 @@ At certain points, the JVM thread will need to register a callback dynamically f
 To do this, the entity responsible for message processing will allow the JVM to register a callback when it sends a message with a non-fixed callback handler to the main JavaScript thread. It will store the callback into the callback table, and send the key to the JavaScript thread as the `responseHandlerID`.
 
 ## Fixed HandlerIDs
-Below, we document each fixed handler ID on the JVM and JavaScript thread side. The actual numerical value of the handler ID is not important, as it is determined by the order in which we specify these in (update with file later).
+Below, we document each fixed handler ID on the JVM and JavaScript thread side. The actual numerical value of the handler ID is not important, as it is determined by the order in which we specify these in `message_handler.coffee`.
 
 ### Fixed JVM Handlers
 <table>
@@ -58,9 +58,34 @@ Below, we document each fixed handler ID on the JVM and JavaScript thread side. 
     <th>Example</th>
   </tr>
   <tr>
-    <td>JVM Start</td>
-    <td>Starts the JVM with a particular program and arguments.</td>
+    <td>java</td>
+    <td>Runs the JVM on a particular program with the given arguments. Sends a message to the response handler when done.</td>
     <td><tt>{ handlerID:1, responseHandlerID:203, message:{ class: "classes/test/FileOps", classpath: ".:vendor/classes", args: ["arg1", "arg2"] }}</tt></td>
+  </tr>
+  <tr>
+    <td>list_cache</td>
+    <td>Returns the contents of the class cache to the response handler.</td>
+    <td><tt>{ handlerID:4, responseHandlerID:203 }</tt></td>
+  </tr>
+  <tr>
+    <td>clear_cache</td>
+    <td>Clears the contents of the class cache.</td>
+    <td><tt>{ handlerID:5 }</tt></td>
+  </tr>
+  <tr>
+    <td>javap</td>
+    <td>Runs the java disassembler on the given class. Sends a message to the response handler when done.</td>
+    <td><tt>{ handlerID:5, responseHandlerID: 43, message:{ class: "classes/test/FileOps" } }</tt></td>
+  </tr>
+  <tr>
+    <td>test</td>
+    <td>Runs the specified unit tests, or runs all tests. Sends a message to the response handler when done.</td>
+    <td><tt>{ handlerID:6, responseHandlerID: 22, message:{ tests:["all"] } }</tt></td>
+  </tr>
+  <tr>
+    <td>preload</td>
+    <td>Preloads the specified classes using the specified classpath. Sends a message to the response handler when done.</td>
+    <td><tt>{ handlerID:7, responseHandlerID: 3, message:{ classpath:"", classes:[] } }</tt></td>
   </tr>
 </table>
 
