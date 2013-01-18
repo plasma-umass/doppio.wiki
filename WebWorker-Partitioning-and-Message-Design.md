@@ -46,3 +46,56 @@ When a thread receives a message, it will look up the callback function using th
 At certain points, the JVM thread will need to register a callback dynamically for certain event types. For example, the JVM will need to tell the entity responsible for message processing on its end what to do when it receives a file it requested.
 
 To do this, the entity responsible for message processing will allow the JVM to register a callback when it sends a message with a non-fixed callback handler to the main JavaScript thread. It will store the callback into the callback table, and send the key to the JavaScript thread as the `responseHandlerID`.
+
+## Fixed HandlerIDs
+Below, we document each fixed handler ID on the JVM and JavaScript thread side.
+
+### Fixed JVM Handlers
+<table>
+  <tr>
+    <th>HandlerID</th>
+    <th>Event</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>JVM Start</td>
+    <td>Starts the JVM with a particular program and arguments.</td>
+    <td><tt>{ handlerID:1, responseHandlerID:203, message:{ class: "classes/test/FileOps", classpath: ".:vendor/classes", args: ["arg1", "arg2"] }}</tt></td>
+  </tr>
+</table>
+
+### Fixed Main JavaScript Thread Handlers
+<table>
+  <tr>
+    <th>HandlerID</th>
+    <th>Event</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>stdin/input prompt</td>
+    <td>The JVM prompts for input. I believe this also has a cap on the number of bytes you send back; I'll update when I know for certain.</td>
+    <td><tt>{ handlerID:1, responseHandlerID:34, message:{ n_bytes: 3 }}</tt></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>stdout</td>
+    <td>The JVM wants something to be printed to standard out.</td>
+    <td><tt>{ handlerID:2, message:{ text:"Message to print goes here." }}</tt></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>stderr</td>
+    <td>The JVM wants something to be printed to standard error.</td>
+    <td><tt>{ handlerID:3, message:{ text:"Message to print goes here." }}</tt></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>node.fs.stat</td>
+    <td>A call to <tt>node.fs.stat</tt>.</td>
+    <td><tt>{ handlerID:4, responseHandlerID:6, message:{ path:"/home/doppio/welcome.txt" }}</tt></td>
+  </tr>
+</table>
