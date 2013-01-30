@@ -6,15 +6,15 @@ Below, I will describe each location, and whether or not they can execute arbitr
 
 ## `<clinit>`
 
-**Location**: Specified in [Section 5.5 of the SE7 spec](http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html#jvms-5.5).
-**Can run arbitrary code?**: Yes
-**Requires special failure handling?**: Yes; all errors/exceptions are modified into `ExceptionInitializerError`. Can be handled by a special exception handler.
+* **Location**: Specified in [Section 5.5 of the SE7 spec](http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-5.html#jvms-5.5).
+* **Can run arbitrary code?**: Yes
+* **Requires special failure handling?**: Yes; all errors/exceptions are modified into `ExceptionInitializerError`. Can be handled by a special exception handler.
 
 One of the troubling aspects of `clinit` is that it can be invoked anywhere inside the JVM where we construct an object of a new type.
 
 ## Custom ClassLoader
 
-**Location**: Occurs in `rs.load_class`; triggered by native method `java/lang/ClassLoader/resolveClass0`
-**Can run arbitrary code?**: Yes
-**Requires special failure handling?**: Yes; all errors/exceptions are modified into `ClassNotFoundException`. Can be handled by a special exception handler.
+* **Location**: Occurs in `rs.load_class`; triggered by native method `java/lang/ClassLoader/resolveClass0`
+* **Can run arbitrary code?**: Yes
+* **Requires special failure handling?**: Yes; all errors/exceptions are modified into `ClassNotFoundException`. Can be handled by a special exception handler.
 
