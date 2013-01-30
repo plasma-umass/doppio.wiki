@@ -16,23 +16,61 @@ One of the troubling aspects of `clinit` is that it can be invoked anywhere insi
 
 Below, I will note specific classes that are currently explicitly referenced within the JVM **outside of native methods and bytecodes**. These have the possibility of causing us the most trouble, as they occur outside of the two main execution environments (the bytecode loop and native method execution). If these classes can be referenced for the first time in these locations, then execution will be interrupted to load and initialize the class.
 
-* `java/lang/Thread`:
-* `java/lang/System`:
-* `java/lang/String`:
-* `java/lang/reflect/Field`:
-* `java/lang/ThreadGroup`:
-* `java/lang/Object`:
-* `java/lang/Throwable`:
-* `java/lang/NoSuchFieldError`:
-* `java/lang/NullPointerException`:
-* `java/lang/Class`:
-* `java/lang/Error`:
-* `java/lang/reflect/Constructor`:
-* `java/lang/reflect/Method`:
-* `java/lang/NoSuchMethodError`:
-* `java/lang/Cloneable`:
-* `java/io/Serializable`:
-* `java/lang/ArithmeticException`:
+#### `<clinit>` May Occur
+The following classes used inside the JVM may trigger a `<clinit>` in the contexts in which they are used. The location in the code that references them will need to be able to endure this.
+
+* `java/lang/Thread`
+  * **Guaranteed already initialized?**: No; referenced at JVM start.
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/System`
+  * **Guaranteed already initialized?**: No; referenced at JVM start.
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/String`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/reflect/Field`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/Class`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/reflect/Constructor`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: Yes
+* `java/lang/reflect/Method`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: Yes
+
+#### `<clinit>` Will Not Occur
+For the following classes, preloading is sufficient for synchronous object construction. Those that have a `<clinit>` in their inheritance chain other than `Object` but are guaranteed to be initialized are documented in detail. A succinct "No" means "`<clinit>` is only present in the `Object` class of this class's inheritance hierarchy".
+
+* `java/lang/Object`
+  * **Guaranteed already initialized?**: Yes; we explicitly load and initialize the main class, which has `java/lang/Object` as its root
+* `java/lang/ThreadGroup`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/Throwable`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/NoSuchFieldError`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/NullPointerException`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/Error`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/NoSuchMethodError`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/ArithmeticException`
+  * **Guaranteed already initialized?**: No
+  * **Can trigger `<clinit>`?**: No
+* `java/lang/Cloneable`
+  * **Guaranteed already initialized?**: It's an interface...
+* `java/io/Serializable`
+  * **Guaranteed already initialized?**: It's an interface...
 
 ## Custom ClassLoader
 
