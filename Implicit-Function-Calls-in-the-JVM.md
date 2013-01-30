@@ -1,4 +1,3 @@
-## Overview
 There are a few places in the JVM where the spec specifies that a Java method must be invoked. This document attempts to document each of these locations.
 
 I am noting this for one primary reason: Whenever we encountered one of these places, we used to run another main execution loop immediately and wait for it to finish. However, this is no longer feasible, as we have a number of asynchronous operations that may interrupt the execution of a Java method and expect that the main execution loop will handle it properly. This document will help remind us of the various locations where the JVM needs to interrupt a thread's execution to run something else.
