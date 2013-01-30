@@ -12,6 +12,28 @@ Below, I will describe each location, and whether or not they can execute arbitr
 
 One of the troubling aspects of `clinit` is that it can be invoked anywhere inside the JVM where we construct an object of a new type or call a static method of a class that has not been initialized yet.
 
+### Abnormal Trigger Locations
+
+Below, I will note specific classes that are currently explicitly referenced within the JVM **outside of native methods and bytecodes**. These have the possibility of causing us the most trouble, as they occur outside of the two main execution environments (the bytecode loop and native method execution). If these classes can be referenced for the first time in these locations, then execution will be interrupted to load and initialize the class.
+
+* `java/lang/Thread`:
+* `java/lang/System`:
+* `java/lang/String`:
+* `java/lang/reflect/Field`:
+* `java/lang/ThreadGroup`:
+* `java/lang/Object`:
+* `java/lang/Throwable`:
+* `java/lang/NoSuchFieldError`:
+* `java/lang/NullPointerException`:
+* `java/lang/Class`:
+* `java/lang/Error`:
+* `java/lang/reflect/Constructor`:
+* `java/lang/reflect/Method`:
+* `java/lang/NoSuchMethodError`:
+* `java/lang/Cloneable`:
+* `java/io/Serializable`:
+* `java/lang/ArithmeticException`:
+
 ## Custom ClassLoader
 
 * **Location**: Occurs in `rs.load_class`; triggered by native method `java/lang/ClassLoader/resolveClass0`
