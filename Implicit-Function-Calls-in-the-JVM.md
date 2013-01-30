@@ -10,7 +10,7 @@ Below, I will describe each location, and whether or not they can execute arbitr
 * **Can run arbitrary code?**: Yes
 * **Requires special failure handling?**: Yes; all errors/exceptions are modified into `ExceptionInitializerError`. Can be handled by a special exception handler.
 
-One of the troubling aspects of `clinit` is that it can be invoked anywhere inside the JVM where we construct an object of a new type.
+One of the troubling aspects of `clinit` is that it can be invoked anywhere inside the JVM where we construct an object of a new type or call a static method of a class that has not been initialized yet.
 
 ## Custom ClassLoader
 
