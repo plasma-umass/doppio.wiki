@@ -1,5 +1,7 @@
 If you have a `ClassFile` object in Doppio, what can you safely do?
 
+You can check if the class is initialized by using its `is_initialized` method. Note that, at the moment, you need to pass this method `rs`. I may change this in the future. :-)
+
 ### Class Initialization
 When you initialize a class, what else gets initialized/loaded?
 
