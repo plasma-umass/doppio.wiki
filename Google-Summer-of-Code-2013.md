@@ -20,7 +20,7 @@ You may need to modify our file system implementation in order to support cloud 
 * Experience interacting with RESTful web services/APIs
 
 ## Swing Support
-[Swing](http://en.wikipedia.org/wiki/Swing_(Java)) is the Java GUI toolkit. If a Java program has a graphical interface, it is probably implemented using Swing.
+[Swing](http://en.wikipedia.org/wiki/Swing_(Java\)) is the Java GUI toolkit. If a Java program has a graphical interface, it is probably implemented using Swing.
 
 We would love for *Doppio* to support Swing programs. We envision that it would draw the graphical interface onto one or more 2D [HTML5 canvas elements](https://developer.mozilla.org/en-US/docs/HTML/Canvas).
 
