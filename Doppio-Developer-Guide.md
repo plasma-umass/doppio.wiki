@@ -23,10 +23,8 @@ You'll need to know its full package name, class name, and the internal JVM desc
 The easiest way to get that information is to try running it in Doppio and looking for the error message.
 It'll look something like this:
 
-**_TODO: change this when we throw the correct error, see [issue #208](https://github.com/int3/doppio/issues/208)_**
-
 ```$ ./doppio Test
-Exception in thread "main" java.lang.Error: native method NYI: Lclasses/util/Test;::addTwo(I)I
+Exception in thread "main" java.lang.UnsatisfiedLinkError: native method 'Lclasses/util/Test;::addTwo(I)I' not implemented: please fix or file a bug at https://github.com/int3/doppio/issues
 	at Test.addTwo(Native Method)
 	at Test.main(Test.java:4)
 ```
