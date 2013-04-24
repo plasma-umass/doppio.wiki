@@ -1,0 +1,60 @@
+So you want to hack on Doppio: maybe to integrate it into your project more closely, or to add support for JVM features that are currently busted, or whatever your heart desires. Start here to save yourself a lot of head-scratching.
+
+## Adding Native Methods
+
+Native methods allow Doppio to run Javascript code from Java classes.
+They're critical to the execution of the JVM, but they can also be used to provide web functionality to your Java programs.
+For example, you might write a native method to pop up an alert message, or manipulate DOM elements, or anything else you can do with Javascript.
+
+### Step 1
+First, identify the native method that you need to write:
+is it in the Java Class Library somewhere, or perhaps in some Java code you wrote?
+For this example, we'll assume we wrote the file `classes/util/Test.java` like so:
+```
+package classes.util;
+class Test {
+  static native int addTwo(int x);
+  public static void main(String[] args) {
+    System.out.println(addTwo(5));
+  }
+}
+```
+You'll need to know its full package name, class name, and the internal JVM descriptor for the method.
+The easiest way to get that information is to try running it in Doppio and looking for the error message.
+It'll look something like this:
+**_TODO: change this when we throw the correct error_**
+```$ ./doppio Test
+Exception in thread "main" java.lang.Error: native method NYI: Lclasses/util/Test;::addTwo(I)I
+	at Test.addTwo(Native Method)
+	at Test.main(Test.java:4)
+```
+
+Now we know that the method's package/class name is `classes/util/Test` and its descriptor is `addTwo(I)I`.
+_Of course, if you're familiar with Java's internal name structure, you can just figure out the descriptor in your head._
+
+### Step 2
+Next, we need to add the native method to the `native_methods` object in `src/natives.coffee`.
+The `native_methods` object is a nested map, with a sub-object for each name in the package hierarchy.
+Each class is a list of objects, which we create using the `o` function to take care of the formatting details.
+The first argument to `o` is the function's descriptor (which we got from step 1), and the second is an anonymous function that runs when the native method is called.
+
+So, in our example from Step 1, we would add code to look something like this:
+```
+native_methods =
+  classes:
+    util:
+      Test: [
+        o 'addTwo(I)I`, (rs, x) -> x + 2
+      ]
+```
+The anonymous function's first argument (`rs`) is the JVM's RuntimeState, and the rest are any arguments to the native method.
+In this example the native method is static, but if it wasn't, the second argument would be `this`, the object the method is called on.
+Doppio's native method handling will automatically handle return values, so we simply return `x + 2` and we're done.
+For methods with a void return type, Doppio ignores any return value.
+
+
+### Troubleshooting
+
+If the above instructions aren't enough to get your native running, try looking at other native method implementations in `natives.coffee`.
+These contain examples of how to do all sorts of tricky things, like getting/setting fields on objects,
+converting between JVM and Javascript strings, working with `long` integers, and more. 
