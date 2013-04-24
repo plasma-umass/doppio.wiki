@@ -59,4 +59,11 @@ For methods with a void return type, Doppio ignores any return value.
 
 If the above instructions aren't enough to get your native running, try looking at other native method implementations in `natives.coffee`.
 These contain examples of how to do all sorts of tricky things, like getting/setting fields on objects,
-converting between JVM and Javascript strings, working with `long` integers, and more. 
+converting between JVM and Javascript strings, working with `long` integers, and more.
+
+## Plugging Doppio into a Frontend
+
+Our demo frontend certainly isn't perfect, and different applications might need different functionality.
+Doppio was designed to be decoupled from its interface, but it currently needs a bit of care to integrate with a new client application.
+
+**_TODO: write this_**
