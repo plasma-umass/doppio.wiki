@@ -1,5 +1,7 @@
 First and foremost, read the **[[Doppio Developer Guide]]**!
 
+Also check out our ideas for [[Google Summer of Code 2013]].
+
 ## Java Information
 * [SE5 Spec](http://docs.oracle.com/javase/specs/jls/se5.0/html/j3TOC.html)
     * [JVM Opcodes](http://docs.oracle.com/javase/specs/jvms/se5.0/html/Instructions2.doc.html)
@@ -19,3 +21,9 @@ First and foremost, read the **[[Doppio Developer Guide]]**!
 * Useful Node flags:
     * `--trace-bailout --trace-opt --trace-deopt --code-comments` -- inspect JIT behavior
     * `--prof` (Parse profile dump using [nprof](https://github.com/bnoordhuis/node-profiler)) -- find the most heavily-used functions
+
+## Past and Present Design Docs
+_May be a work-in-progress, or simply out of date._
+ * [[ClassFile Guarantees]]
+ * [[Implicit Function Calls in the JVM]]
+ * [[WebWorker Partitioning and Message Design]]
