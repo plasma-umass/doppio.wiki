@@ -35,7 +35,7 @@ Exception in thread "main" java.lang.UnsatisfiedLinkError: native method 'Lclass
 
 Now we know that the method's package/class name is `classes/util/Test` and its descriptor is `addTwo(I)I`.
 
-(Here's what the descriptor actually says: `L` indicates that it is a class type (as opposed to a primitive like `int`). This is then followed by the package / class name, whose end is delimited by `;`. The double colon `::` indicates that a method signature is about to follow. The method signature consists of the method name, the parameter types in parentheses (`I` indicates `int`), and the return type is appended at the end.)
+(Here's what the descriptor actually says: `L` denotes a class type (as opposed to a primitive like `int`). This is then followed by the "qualified class name", i.e. the class name with its package name prefixed. The end of the class string is delimited by `;`. The double colon `::` indicates that a method signature is about to follow. The method signature consists of the method name, the parameter types in parentheses (`I` indicates `int`), and the return type is appended at the end.)
 
 ### Step 2
 Next, we need to add the native method to the `native_methods` object in `src/natives.coffee`.
