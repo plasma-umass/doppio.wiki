@@ -1,6 +1,6 @@
 First and foremost, read the **[[Doppio Developer Guide]]**!
 
-Also check out our ideas for [[Google Summer of Code 2013]].
+Also check out our ideas for [[Google Summer of Code 2013]], or peruse the Doppio [[Successes]].
 
 ## Java Information
 * [SE5 Spec](http://docs.oracle.com/javase/specs/jls/se5.0/html/j3TOC.html)
