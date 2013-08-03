@@ -16,4 +16,4 @@
     * unzip
     * wget
 * [Git for Windows](http://git-scm.com/download/win) (*NOTE:* Must be added to command prompt path. Bower requires this.)
-* Java 6
+* JDK 6
