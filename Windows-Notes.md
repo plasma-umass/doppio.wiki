@@ -1,0 +1,8 @@
+**NOTE**: This is currently a work-in-progress as I experiment with a Windows development setup.
+
+**Dependencies**:
+* [Node JS](http://nodejs.org/)
+* [Cygwin](http://www.cygwin.com/)
+  * **Packages:**
+    * -
+* [Git for Windows](http://git-scm.com/download/win) (*NOTE:* Must be added to command prompt path. Bower requires this.)
