@@ -15,7 +15,7 @@
     * tar
     * unzip
     * wget
-* [Git for Windows](http://git-scm.com/download/win) (*NOTE:* Must be added to command prompt path. Bower requires this.)
+* [Git for Windows](http://git-scm.com/download/win) (NOTE: Must be added to command prompt path. Bower requires this. We could do this automatically, [if we wanted...](http://stackoverflow.com/questions/8358265/how-to-update-path-variable-permanently-from-cmd-windows))
 * JDK 6
 
 ## Build Differences
