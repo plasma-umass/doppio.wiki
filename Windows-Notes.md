@@ -2,7 +2,7 @@
 
 ## Dependencies
 * [Node JS](http://nodejs.org/)
-* [Cygwin](http://www.cygwin.com/)
+* [Cygwin](http://www.cygwin.com/) (NOTE: We can automate this in `setup.sh`)
   * **Packages:** (in addition to the default)
     * Default packages
     * bash
