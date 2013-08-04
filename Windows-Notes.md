@@ -1,6 +1,6 @@
 **NOTE**: This is currently a work-in-progress as I experiment with a Windows development setup.
 
-**Dependencies**:
+## Dependencies
 * [Node JS](http://nodejs.org/)
 * [Cygwin](http://www.cygwin.com/)
   * **Packages:** (in addition to the default)
@@ -17,3 +17,23 @@
     * wget
 * [Git for Windows](http://git-scm.com/download/win) (*NOTE:* Must be added to command prompt path. Bower requires this.)
 * JDK 6
+
+## Build Differences
+
+### Straddling the Cygwin/Windows Divide
+In Windows, we run the `make` command from a Cygwin terminal. However, the following commands must be run from the command prompt, as they have no Cygwin builds:
+* `node`
+* `npm`
+* `javac`
+* `java`
+* `javap`
+* Any `Node` module.
+
+The `Makefile` and `setup.sh` must wrap all commands to these utilities with `cmd /c` in the Cygwin environment (e.g. `cmd /c node [args...]`). We can still pipe output / get the exit code / etc. from the command run in this manner.
+
+**Solution:** Add a level of indirection to calling these commands that performs the necessary environment checks.
+
+### JDK Path
+JDK/Java installations in Windows do not add the JDK tools to the `PATH`.
+
+**Solution:** There's no hard requirement for us to use the absolute latest version of JDK 6 for the build process, so we use the first `%ProgramFiles%\Java\jdk1.6.*` or `%ProgramFiles(x86)%\Java\jdk1.6.*` directory we can find. I can make a helper batch script that figures this out.
