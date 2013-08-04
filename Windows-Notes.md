@@ -51,3 +51,9 @@ JDK/Java installations in Windows do not add the JDK tools to the `PATH`.
 Any commands run on the Windows side of things needs to use paths corresponding to Windows paths.
 
 **Solution**: Add a level of indirection to paths that we pass to Node and Java-related commands by running them through `cygpath`.
+
+### Symlinks
+
+Cygwin symlinks do not map to NTFS symlinks. As a result, Node applications do not see the Cygwin symlinks as folders, as they operate on the Windows side of things.
+
+**Solution**: Add a level of indirection to symlinking in the Makefile that invokes NTFS directory junctions in Cygwin.
