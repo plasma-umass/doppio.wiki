@@ -43,3 +43,9 @@ The `Makefile` and `setup.sh` must wrap all commands to these utilities with `cm
 JDK/Java installations in Windows do not add the JDK tools to the `PATH`.
 
 **Solution:** There's no hard requirement for us to use the absolute latest version of JDK 6 for the build process, so we use the first `%ProgramFiles%\Java\jdk1.6.*` or `%ProgramFiles(x86)%\Java\jdk1.6.*` directory we can find. I can make a helper batch script that figures this out.
+
+### Windows Paths
+
+Any commands run on the Windows side of things needs to use paths corresponding to Windows paths.
+
+**Solution**: Add a level of indirection to paths that we pass to Node and Java-related commands by running them through `cygpath`.
