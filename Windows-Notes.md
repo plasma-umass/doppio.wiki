@@ -30,10 +30,12 @@ However, there are a few issues that we need to overcome first.
 In Windows, we run the `make` command from a Cygwin terminal. However, the following commands must be run from the command prompt, as they have no Cygwin builds:
 * `node`
 * `npm`
+* Any `Node` module.
+
+The following commands work from Cygwin, but not with absolute paths:
 * `javac`
 * `java`
 * `javap`
-* Any `Node` module.
 
 The `Makefile` and `setup.sh` must wrap all commands to these utilities with `cmd /c` in the Cygwin environment (e.g. `cmd /c node [args...]`). We can still pipe output / get the exit code / etc. from the command run in this manner.
 
