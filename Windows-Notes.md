@@ -1,5 +1,11 @@
 **NOTE**: This is currently a work-in-progress as I experiment with a Windows development setup.
 
+The goal for Windows is to have a Visual Studio 2012 solution that allows new developers to immediately get up and going with minimal fuss.
+
+The build command of the solution will simply execute the proper `Makefile` target using Cygwin. This prevents us from maintaining separate build systems.
+
+However, there are a few issues that we need to overcome first.
+
 ## Dependencies
 * [Node JS](http://nodejs.org/) (NOTE: We can automate Node installation in `setup.sh`)
 * [Cygwin](http://www.cygwin.com/) (NOTE: We can automate package installation in `setup.sh`)
