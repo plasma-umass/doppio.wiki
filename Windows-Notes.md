@@ -1,8 +1,8 @@
 **NOTE**: This is currently a work-in-progress as I experiment with a Windows development setup.
 
 ## Dependencies
-* [Node JS](http://nodejs.org/)
-* [Cygwin](http://www.cygwin.com/) (NOTE: We can automate this in `setup.sh`)
+* [Node JS](http://nodejs.org/) (NOTE: We can automate Node installation in `setup.sh`)
+* [Cygwin](http://www.cygwin.com/) (NOTE: We can automate package installation in `setup.sh`)
   * **Packages:** (in addition to the default)
     * Default packages
     * bash
