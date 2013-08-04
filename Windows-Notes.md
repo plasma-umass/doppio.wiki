@@ -1,5 +1,7 @@
 **NOTE**: This is currently a work-in-progress as I experiment with a Windows development setup. Any changes described here will occur in the `typed-doppio` branch.
 
+**STATUS**: Builds properly! However, some tests fail, as they use `/tmp` to write temporary files.
+
 The goal for Windows is to have a Visual Studio 2012 solution that allows new developers to immediately get up and going with minimal fuss.
 
 The build command of the solution will simply execute the proper `Makefile` target using Cygwin. This prevents us from maintaining separate build systems.
