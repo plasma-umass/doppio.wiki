@@ -18,6 +18,6 @@ Remember, websockify does not need to be running on the same computer as the ser
 Congratulations, you should now be able to run any TCP client on Doppio and connect to the TCP server.
 
 Notes
-=====
+-----
 
 * IPv6 is currently unsupported. Domain names and IPv4 addresses are, however.
