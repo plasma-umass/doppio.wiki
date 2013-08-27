@@ -7,8 +7,8 @@ You will need the following things:
 
 ![Communication Chart](http://i4.minus.com/ibqgxN0zOeV4x9.png)
 
-Start websockify like so: `sudo python websockify.py [websocket_port] [host]:[original_port]`
-Remember, websockify does not need to be running on the same computer as the server. Use websockify's websocket_port and hostname when connecting to the TCP server.
+Start websockify like so: `sudo python websockify.py [websocket_port] [host]:[original_port]`. Use websockify's websocket_port and hostname when connecting to the TCP server.
 
+Remember, websockify does not need to be running on the same computer as the server. 
 
 Congratulations, you should now be able to run any TCP client on Doppio and connect to the TCP server.
