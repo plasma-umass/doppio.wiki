@@ -8,6 +8,7 @@ You will need the following things:
 * A TCP-based server to communicate with
 
 Our communication graph looks something like this:
+
 ![Communication Chart](http://i4.minus.com/ibqgxN0zOeV4x9.png)
 
 Start websockify like so: `sudo python websockify.py [websocket_port] [host]:[original_port]`. Use websockify's websocket_port and hostname when connecting to the TCP server.
