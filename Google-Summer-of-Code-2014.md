@@ -4,7 +4,7 @@ Doppio is a full-featured Java Virtual Machine interpreter written in TypeScript
 
 These skills apply to all of the ideas below.
 
-* Experience with JavaScript (We use [TypeScript](http://www.typescriptlang.org/), but it maps directly into JavaScript. You'll quickly learn to love it. :) )
+* Experience with JavaScript (We use [TypeScript](http://www.typescriptlang.org/), but it maps directly into JavaScript. You'll quickly learn to love it. :smile: )
 * Experience with Java
 * The ability to recover from terrible unexpected surprises lurking in the deep dark of most complex systems (this includes the JVM specification, the Java Class Library, and Doppio itself).
 
@@ -17,3 +17,5 @@ These skills apply to all of the ideas below.
 ### Improve Doppio's native method interface / expose externally / etc.
 
 ### Move socket support into separate library.
+
+### Build a Stepping Debugger
