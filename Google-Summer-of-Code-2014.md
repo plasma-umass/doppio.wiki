@@ -1,6 +1,6 @@
 Doppio is a full-featured Java Virtual Machine interpreter written in TypeScript, a typed dialect of JavaScript, that runs in the browser. It adheres closely to the Java Virtual Machine specification in order to have compatibility with unmodified programs and languages that run on the JVM.
 
-As a small project, your Google Summer of Code project has the possibility of making a large impact on our users. You will also have the ability to poke at portions of the code base not directly relevant to your project, if you wish. Previous GSoC students have improved our build process, fixed bugs when they found them, and made us feel bad about parts of the code base we try to forget. :)
+Because Doppio is written and maintained by a very small team, your Google Summer of Code project has the possibility of making a large impact on our users. You will also have the ability to poke at portions of the code base not directly relevant to your project, if you wish. Previous GSoC students have improved our build process, fixed bugs when they found them, and made us feel bad about parts of the code base we try to forget. :)
 
 ### Ideal Skills
 
