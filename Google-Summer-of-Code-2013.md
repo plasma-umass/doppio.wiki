@@ -1,3 +1,5 @@
+**NOTE: This page is outdated. Please refer to our [[Google Summer of Code 2014]] ideas list for more up-to-date project ideas.**
+
 *Doppio* is a full-featured Java Virtual Machine written in CoffeeScript, a dialect of JavaScript, that runs in the browser. It adheres closely to the Java Virtual Machine specification in order to have compatibility with most programs and languages that run on the JVM, such as Java, Scala, Kawa-Scheme, Jython, JRuby, Clojure, and more!
 
 ### Ideal Skills
