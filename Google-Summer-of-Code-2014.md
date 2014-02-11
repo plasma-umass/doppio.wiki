@@ -21,6 +21,7 @@ Currently, all of these native methods [live in one file](https://github.com/int
 This project would:
 * Propose a way to break up the `natives.ts` file into modules.
 * Propose a way to allow users to specify their own native method modules.
+* Implement this modular system.
 * Migrate Doppio's `natives.ts` file to this modular system.
 
 ### Technical Challenges
@@ -33,6 +34,22 @@ You will need to learn how Doppio invokes native methods living in the `natives.
 * Understanding of how asynchronous (callback-based) web browser APIs work.
 
 ## Interoperability with GWT's JSNI
+
+GWT is the [Google Web Toolkit](http://www.gwtproject.org/). GWT compiles Java code directly to JavaScript. Unlike Doppio, GWT does not provide programs with operating system abstractions such as the file system or network sockets. GWT also does not support running existing Java software, multithreaded code, or simulating synchronous blocking Java APIs in terms of the asynchronous APIs available in the browser.
+
+However, GWT has a fairly extensive standard library, and a well documented interface for crossing the Java<->JavaScript boundary called the [JSNI](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJSNI.html).
+
+This project would involve:
+
+* Investigating the feasibility of supporting JSNI methods in Doppio.
+* Proposing an architecture for calling JSNI methods from Doppio.
+* Implementing this architecture in Doppio.
+
+### Technical Challenges
+
+You will need to learn the difference between how Doppio's native methods work, and how GWT's native methods work. You will also need to reconcile differences between how Doppio and GWT represent Java objects in JavaScript, and write functionality to convert between the two.
+
+It is also entirely possible that supporting JSNI in its full generality is too much for a summer project. You will need to take responsibility for determining how much of the problem that you can bite off in one summer.
 
 ## Improve Doppio's threading support
 
