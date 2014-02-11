@@ -53,6 +53,8 @@ You will need to learn the difference between how Doppio's native methods work, 
 
 It is also entirely possible that supporting JSNI in its full generality is too much for a summer project. You will need to take responsibility for determining how much of the problem that you can bite off in one summer.
 
+## Java 7 Support
+
 ## Improve Doppio's threading support
 
 ## Move socket support into separate library.
