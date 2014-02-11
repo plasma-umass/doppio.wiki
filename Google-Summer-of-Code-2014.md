@@ -4,18 +4,28 @@ Doppio is a full-featured Java Virtual Machine interpreter written in TypeScript
 
 These skills apply to all of the ideas below.
 
-* Experience with JavaScript (We use [TypeScript](http://www.typescriptlang.org/), but it maps directly into JavaScript. You'll quickly learn to love it. :smile: )
+* Experience with JavaScript (We use [TypeScript](http://www.typescriptlang.org/), but it maps directly into JavaScript. You'll quickly learn to love it. :) )
 * Experience with Java
 * The ability to recover from terrible unexpected surprises lurking in the deep dark of most complex systems (this includes the JVM specification, the Java Class Library, and Doppio itself).
 
-## Ideas
+# Ideas
 
-### Interoperability with GWT's JSNI
+We have a large number of ideas, but only a few developers on the project to implement them. Below, we list the most significant ideas that are currently on our wishlist. Outside of this list, there are a million different directions in which you can take your project; Doppio opens the door to many possibilities!
 
-### Improve Doppio's threading support
+## Improve Doppio's native method interface
 
-### Improve Doppio's native method interface / expose externally / etc.
+When you run a Java program, it interacts with classes in the Java Class Library that are mostly written directly in Java. However, a small portion of methods in the Java Class Library are actually written in C++. Doppio must reimplement these methods directly in JavaScript.
 
-### Move socket support into separate library.
+Currently, all of these native methods [live in one file](https://github.com/int3/doppio/blob/master/src/natives.ts), which works fine for now. However, a number of users want to be able to write their *own* native methods for the programs they run on Doppio. Right now, these users must fork Doppio and modify the `natives.ts` file directly. This is not a good solution.
 
-### Build a Stepping Debugger
+This project would:
+* Propose a way to break up the `natives.ts` file into modules.
+* Propose a way to allow users to specify their own native
+
+## Interoperability with GWT's JSNI
+
+## Improve Doppio's threading support
+
+## Move socket support into separate library.
+
+## Build a Stepping Debugger
