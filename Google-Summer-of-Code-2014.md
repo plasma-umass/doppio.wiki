@@ -60,7 +60,7 @@ It is also entirely possible that supporting JSNI in its full generality is too 
 
 ## Java 7/8 Support
 
-Doppio currently implements the Java Virtual Machine as described in [The Java Virtual Machine Specification, Second Edition](http://docs.oracle.com/javase/specs/jvms/se5.0/html/VMSpecTOC.doc.html). In order to support Java 7 and Java 8, it will need to update to (The Java Virtual Machine Specification Java SE 7 Edition)[http://docs.oracle.com/javase/specs/jvms/se7/html/index.html].
+Doppio currently implements the Java Virtual Machine as described in [The Java Virtual Machine Specification, Second Edition](http://docs.oracle.com/javase/specs/jvms/se5.0/html/VMSpecTOC.doc.html). In order to support Java 7 and Java 8, it will need to update to [The Java Virtual Machine Specification Java SE 7 Edition](http://docs.oracle.com/javase/specs/jvms/se7/html/index.html).
 
 To do this completely, you would need to:
 * Add support for the new `invokedynamic` opcode.
