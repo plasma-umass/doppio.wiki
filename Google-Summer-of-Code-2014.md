@@ -120,7 +120,7 @@ Since completing this project would likely take longer than a summer, the studen
 
 ### Technical Challenges
 
-The main challenge to this work is *not* that it requires significant changes to Doppio. The main challenge is actually collecting and presenting all of the information required to make the debugger useful. Doppio exposes all of the information required for this interfaces, but the student will need to learn how to collect this into one place.
+The main challenge to this work is *not* that it requires significant changes to Doppio. The main challenge is actually collecting and presenting all of the information required to make the debugger useful. Doppio exposes all of the information required for this interface, but the student will need to learn how to collect this into one place.
 
 ### Ideal Skills
 
