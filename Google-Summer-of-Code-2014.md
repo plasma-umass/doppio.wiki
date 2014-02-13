@@ -79,8 +79,28 @@ You will need to become intimately familiar with Doppio's control flow (method c
 * Familiarity with how language runtime systems and/or virtual machines operate.
 * Ability to understand the technical writing contained in the JVM Specification (it takes a bit to get used to).
 
-## Improve Doppio's threading support
-
 ## Move socket support into separate library.
+
+Over the last summer, we had an excellent Google Summer of Code student implement Java's TCP sockets in Doppio using WebSockets. As a result, Doppio can communicate over the network to other programs.
+
+However, this work is tightly coupled with Doppio itself. As a result, it cannot be reused for other language implementations or from within JavaScript easily.
+
+This work would take the existing socket support, and:
+
+* Move it into a separate library.
+* Implement a relevant portion of the [Node Socket API](http://nodejs.org/api/net.html#net_class_net_socket) using WebSockets.
+* Change Doppio's networking implementation to use this library.
+
+### Technical Challenges
+
+You will need to become very familiar with Node's socket API, including any odd corner cases or design decisions. Ideally, your implementation will be able to reuse any existing unit tests present in the NodeJS source code.
+
+You will also need to become familiar with how Doppio's native methods work in order to reimplement the needed methods in terms of the new library.
+
+### Ideal Skills
+
+* Familiarity with TCP sockets.
+* Familiarity with WebSockets, and how they differ from vanilla TCP connections.
+* Experience using Node, especially the Socket API.
 
 ## Build a Stepping Debugger
