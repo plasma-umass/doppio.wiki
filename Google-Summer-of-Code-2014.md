@@ -53,6 +53,11 @@ You will need to learn the difference between how Doppio's native methods work, 
 
 It is also entirely possible that supporting JSNI in its full generality is too much for a summer project. You will need to take responsibility for determining how much of the problem that you can bite off in one summer.
 
+### Ideal Skills
+
+* Familiarity with JavaScript data structures, features, and limitations.
+* Familiarity with how language implementations represent objects in the language at a low level.
+
 ## Java 7/8 Support
 
 Doppio currently implements the Java Virtual Machine as described in [The Java Virtual Machine Specification, Second Edition](http://docs.oracle.com/javase/specs/jvms/se5.0/html/VMSpecTOC.doc.html). In order to support Java 7 and Java 8, it will need to update to (The Java Virtual Machine Specification Java SE 7 Edition)[http://docs.oracle.com/javase/specs/jvms/se7/html/index.html].
