@@ -81,7 +81,7 @@ You will need to become intimately familiar with Doppio's control flow (method c
 
 ## Move socket support into separate library.
 
-Over the last summer, we had an excellent Google Summer of Code student implement Java's TCP sockets in Doppio using WebSockets. As a result, Doppio can communicate over the network to other programs.
+Over the last summer, we had an excellent Google Summer of Code student implement Java's TCP socket API in Doppio using WebSockets. As a result, Doppio can communicate over the network to other programs.
 
 However, this work is tightly coupled with Doppio itself. As a result, it cannot be reused for other language implementations or from within JavaScript easily.
 
@@ -104,3 +104,7 @@ You will also need to become familiar with how Doppio's native methods work in o
 * Experience using Node, especially the Socket API.
 
 ## Build a Stepping Debugger
+
+Doppio lacks any sophisticated debugging support. Whenever we discover a bug or odd behavior, we need to creatively set breakpoints in a JavaScript debugger to isolate the issue, which takes much longer than it should.
+
+This project would implement a stepping debugger in Doppio. Ideally, a user will be able to...
