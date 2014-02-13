@@ -53,7 +53,26 @@ You will need to learn the difference between how Doppio's native methods work, 
 
 It is also entirely possible that supporting JSNI in its full generality is too much for a summer project. You will need to take responsibility for determining how much of the problem that you can bite off in one summer.
 
-## Java 7 Support
+## Java 7/8 Support
+
+Doppio currently implements the Java Virtual Machine as described in [The Java Virtual Machine Specification, Second Edition](http://docs.oracle.com/javase/specs/jvms/se5.0/html/VMSpecTOC.doc.html). In order to support Java 7 and Java 8, it will need to update to (The Java Virtual Machine Specification Java SE 7 Edition)[http://docs.oracle.com/javase/specs/jvms/se7/html/index.html].
+
+To do this completely, you would need to:
+* Add support for the new `invokedynamic` opcode.
+* Add support for new items in the `ConstantPool`.
+* Migrate our existing native methods for the Java 6 Java Class Library to the Java 7 or Java 8 Java Class Library.
+* Identify any other areas of the JVM that need to be altered to support the updated version of the JVM.
+
+In reality, we expect a GSoC project to identify a portion of this upgrade that can be implemented over the summer without breaking compatibility with Java 6.
+
+### Technical Challenges
+
+You will need to become intimately familiar with Doppio's control flow (method calls, exceptions, native methods, etc) and the differences between the JVM versions.
+
+### Ideal Skills
+
+* Familiarity with how language runtime systems and/or virtual machines operate.
+* Ability to understand the technical writing contained in the JVM Specification (it takes a bit to get used to).
 
 ## Improve Doppio's threading support
 
