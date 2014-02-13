@@ -107,4 +107,23 @@ You will also need to become familiar with how Doppio's native methods work in o
 
 Doppio lacks any sophisticated debugging support. Whenever we discover a bug or odd behavior, we need to creatively set breakpoints in a JavaScript debugger to isolate the issue, which takes much longer than it should.
 
-This project would implement a stepping debugger in Doppio. Ideally, a user will be able to...
+This project would implement a stepping debugger in Doppio. Meaning, a Doppio developer will be able to specify a location that Doppio should pause execution on, and then step through the bytecode instructions -- one by one.
+
+The interface would be a web page, and should display information that debuggers typically present, e.g.:
+
+* Information about the *stack* (methods on the stack, local variables, etc.)
+* Information about the *current method* (current bytecode instruction, instructions in the method, etc.)
+* Information about *objects* referenced from the stack / classes / etc.
+* Information about *other threads* that are currently executing.
+
+Since completing this project would likely take longer than a summer, the student will determine a part of this project to tackle over the summer. We suggest focusing on the interface and how you present the data before implementing the actual stepping debugger.
+
+### Technical Challenges
+
+The main challenge to this work is *not* that it requires significant changes to Doppio. The main challenge is actually collecting and presenting all of the information required to make the debugger useful. Doppio exposes all of the information required for this interfaces, but the student will need to learn how to collect this into one place.
+
+### Ideal Skills
+
+* Experience with debuggers and their typical user interface.
+* Web development skills, especially having an eye for clearly presenting data.
+* Familiarity with programming language implementation.
