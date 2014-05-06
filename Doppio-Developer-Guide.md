@@ -1,3 +1,5 @@
+**NOTE: The Doppio native method interface will be getting a slight overhaul in the next release, currently being developed in the `natives_refactor` branch. We will have a guide detailing how to transition any existing natives to this format once that branch merges into `master`.**
+
 So you want to hack on doppio: maybe to integrate it into your project more closely, or to add support for JVM features that are currently busted, or whatever your heart desires. Start here to save yourself a lot of head-scratching.
 
 **Contents**:
