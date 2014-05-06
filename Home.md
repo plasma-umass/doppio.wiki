@@ -21,9 +21,3 @@ Also check out our ideas for [[Google Summer of Code 2014]], or peruse the [[Suc
 * Useful Node flags:
     * `--trace-bailout --trace-opt --trace-deopt --code-comments` -- inspect JIT behavior
     * `--prof` (Parse profile dump using [nprof](https://github.com/bnoordhuis/node-profiler)) -- find the most heavily-used functions
-
-## Past and Present Design Docs
-_May be a work-in-progress, or simply out of date._
- * [[ClassFile Guarantees]]
- * [[Implicit Function Calls in the JVM]]
- * [[WebWorker Partitioning and Message Design]]
