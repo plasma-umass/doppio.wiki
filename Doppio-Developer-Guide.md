@@ -116,8 +116,7 @@ converting between JVM and Javascript strings, working with `long` integers, and
 
 ## Plugging doppio into a Frontend
 
-Our demo frontend certainly isn't perfect, and different applications might need different functionality.
-doppio was designed to be decoupled from its interface, but it currently needs a bit of care to integrate with a new client application.
+As a full-featured JVM, doppio requires a number of files available at runtime to run properly. This guide will show you how to configure your environment to run doppio on your webpage.
 
 ### Step 0: Build `doppio.js`
 
