@@ -66,7 +66,8 @@ Let's implement that! Our method will add `2` to the specified integer, which is
 registerNatives({
   'classes/util/Test': {
     'addTwo(I)I': function(thread, arg0) {
-      return arg0 + 2;
+      // The |0 ensures that we return a 32-bit integer quantity. :)
+      return (arg0 + 2)|0;
     }
   }
 });
