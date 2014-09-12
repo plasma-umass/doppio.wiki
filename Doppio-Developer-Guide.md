@@ -77,7 +77,7 @@ registerNatives({
 Now that you have a new native defined, you'll need to make sure that `doppio` can find it at runtime. With the Node frontend, specify the directories with the `-Xnative-classpath` option, delimited by colons (`:`), much like the regular classpath. The browser frontend has a similar configuration option.
 
 ### Asynchronous Native Methods
-It's fairly straightforward to write a doppio native method that invokes asynchronous browser functionality:
+It's easy to write a doppio native method that invokes asynchronous browser functionality:
 
 1. Put the doppio thread invoking your native method into the `ASYNC_WAITING` state.
 2. Perform the desired operation.
