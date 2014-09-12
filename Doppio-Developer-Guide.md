@@ -56,7 +56,6 @@ registerNatives({
     'addTwo(I)I': function(thread, arg0) {
       thread.throwNewException('Ljava/lang/UnsatisfiedLinkError;', 'Native method not implemented.');
     }
-
   }
 });
 ```
@@ -69,7 +68,6 @@ registerNatives({
     'addTwo(I)I': function(thread, arg0) {
       return arg0 + 2;
     }
-
   }
 });
 ```
