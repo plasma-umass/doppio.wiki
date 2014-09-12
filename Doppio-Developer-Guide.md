@@ -81,7 +81,7 @@ It's fairly straightforward to write a doppio native method that invokes asynchr
 
 1. Put the doppio thread invoking your native method into the `ASYNC_WAITING` state.
 2. Perform the desired operation.
-3. When your operation completes, invoke the doppio thread's `asyncReturn` function with the function's return value (if any), which will resume the thread with the specified return valu.
+3. When your operation completes, invoke the doppio thread's `asyncReturn` function with the function's return value (if any), which will resume the thread with the specified return value.
 
 Here's an example that 'sleeps' the thread for 50 milliseconds:
 
