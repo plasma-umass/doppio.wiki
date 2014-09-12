@@ -74,6 +74,9 @@ registerNatives({
 });
 ```
 
+### Step 4
+Now that you have a new native defined, you'll need to make sure that `doppio` can find it at runtime. With the Node frontend, specify the directories with the `-Xnative-classpath` option, delimited by colons (`:`), much like the regular classpath. The browser frontend has a similar configuration option.
+
 ### Troubleshooting
 
 If the above instructions aren't enough to get your native running, try looking at other native method implementations in `src/natives/*.ts`.
