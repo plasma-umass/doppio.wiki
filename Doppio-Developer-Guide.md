@@ -186,7 +186,7 @@ new doppio.JVM({
 The *command-line style* interface emulates how you might invoke Java on the command line. For example, the command line `java -classpath classes classes.mypackage.MyClass 43` would look like the following:
 
 ```{javascript}
-doppio.java_cli.java(
+doppio.javaCli.java(
   // Arguments to the 'java' command.
   ['-classpath', 'classes', 'classes.mypackage.MyClass', '43'],
 // Essential JVM information.
