@@ -1,7 +1,7 @@
 So you want to hack on doppio: maybe to integrate it into your project more closely, or to add support for JVM features that are currently busted, or whatever your heart desires. Start here to save yourself a lot of head-scratching.
 
 **Contents**:
- * [Adding Native Methods](https://github.com/int3/doppio/wiki/Doppio-Developer-Guide#adding-native-methods)
+ * [Adding Native Methods](https://github.com/int3/doppio/wiki/Doppio-Developer-Guide#adding-native-methods-using-doppioh)
  * [Plugging doppio into a Frontend](https://github.com/int3/doppio/wiki/Doppio-Developer-Guide#plugging-doppio-into-a-frontend)
 
 ## Adding Native Methods Using `doppioh`
