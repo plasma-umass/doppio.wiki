@@ -150,6 +150,8 @@ For example, you might do the following to set up temporary storage at `/tmp`, s
   </script>
 ```
 
+BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and cloud storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
+
 ### Step 2: Invoking the JVM
 First, make sure you include `doppio.js` on your webpage:
 
