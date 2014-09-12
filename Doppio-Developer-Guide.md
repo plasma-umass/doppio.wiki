@@ -183,6 +183,33 @@ new doppio.JVM({
 });
 ```
 
+The *command-line style* interface emulates how you might invoke Java on the command line. For example, the command line `java -classpath classes classes.mypackage.MyClass 43` would look like the following:
+
+```{javascript}
+doppio.java_cli.java(
+  // Arguments to the 'java' command.
+  ['-classpath', 'classes', 'classes.mypackage.MyClass', '43'],
+// Essential JVM information.
+{
+  // Path to the Java Class Library, e.g. /sys/vendor/classes
+  jclPath: string,
+  // Path to Java home, e.g. /sys/vendor/java_home
+  javaHomePath: string,
+  // Path in the file system to extract zip files, e.g. /tmp
+  extractionPath: string,
+  // Location of native methods, e.g. [/sys/src/natives].
+  nativeClasspath: string[]
+}, function(success) {
+  if (success) {
+    // Class finished executing successfully.
+  } else {
+    // Execution failed. :(
+  }
+}, function(jvmObject) {
+  // [Optional callback] Called once the JVM is instantiated.
+});
+```
+
 ### Standard out/error/input
 
 Your webpage can easily hook into the JVM's standard out, standard error, and standard input streams:
