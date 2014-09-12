@@ -173,7 +173,36 @@ new doppio.JVM({
     nativeClasspath: string[]
 }, function(err, jvmObject) {
     // Called once initialization completes.
+    jvmObject.runClass('classes.mypackage.MyClass', ['argument1', 'argument2'], function(success) {
+      if (success) {
+        // Execution terminated successfully
+      } else {
+        // Execution failed. :(
+      }
+    }); 
 });
 ```
 
-While it's weird to have a callback in a constructor, the above should be fairly straightforward once you have the BrowserFS file system set up properly.
+### Standard out/error/input
+
+Your webpage can easily hook into the JVM's standard out, standard error, and standard input streams:
+```
+process.stdout.on('data', function(data) {
+  // data is a Node Buffer, which BrowserFS implements in the browser.
+  // http://nodejs.org/api/buffer.html
+  alert("Received the following output: " + data.toString());
+});
+process.stderr.on('data', function(data) {
+  // data is a Node Buffer, which BrowserFS implements in the browser.
+  // http://nodejs.org/api/buffer.html
+  alert("Received the following error: " + data.toString());
+});
+process.stdin.on('_read', function() {
+  // Something is looking for stdin input.
+  // You can write to stdin *at any time* to provide input. Thus, you can asynchronously
+  // prompt the user for data on the webpage, and then write to stdin once input is provided.
+  process.stdin.write(new Buffer(prompt("Input?")));
+});
+```
+
+The JVM will print error messages to standard error (e.g. fatal exceptions), so you might want to hook into that stream for debugging purposes. Note that the data you receive on these streams is not neatly broken up, so if you redirect `stderr` to `console.error`, you could have many single character messages! You will want to introduce buffering to the nearest line before forwarding it to `console.error`.
