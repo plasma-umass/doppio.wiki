@@ -131,15 +131,15 @@ When you want to invoke the JVM, you can do so through a *command-line style* in
 ```{javascript}
 new doppio.JVM({
     // Path to the Java Class Library (JCL), e.g. /sys/vendor/classes
-    jclPath: string;
+    jclPath: string,
     // Non-JCL paths on the class path, e.g. [/path/to/my/classes]
-    classpath: string[];
+    classpath: string[],
     // Path to JAVA_HOME, e.g. /sys/vendor/java_home
-    javaHomePath: string;
+    javaHomePath: string,
     // Path where we can extract JAR files, e.g. /tmp
-    extractionPath: string;
+    extractionPath: string,
     // Paths where native methods are located, e.g. [/sys/src/natives, /path/to/my/natives]
-    nativeClasspath: string[];
+    nativeClasspath: string[]
 }, function(err, jvmObject) {
     // Called once initialization completes.
 });
