@@ -18,6 +18,8 @@ We have a large number of ideas, but only a few developers on the project to imp
 
 ## Improve Doppio's native method interface
 
+**Note:** This is now already done. :smile: 
+
 When you run a Java program, it interacts with classes in the Java Class Library that are mostly written directly in Java. However, a small portion of methods in the Java Class Library are actually written in C++. Doppio must reimplement these methods directly in JavaScript.
 
 Currently, all of these native methods [live in one file](https://github.com/int3/doppio/blob/master/src/natives.ts), which works fine for now. However, a number of users want to be able to write their *own* native methods for the programs they run on Doppio. Right now, these users must fork Doppio and modify the `natives.ts` file directly. This is not a good solution.
