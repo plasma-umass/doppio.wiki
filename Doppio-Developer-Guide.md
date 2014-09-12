@@ -76,6 +76,38 @@ registerNatives({
 ### Step 4
 Now that you have a new native defined, you'll need to make sure that `doppio` can find it at runtime. With the Node frontend, specify the directories with the `-Xnative-classpath` option, delimited by colons (`:`), much like the regular classpath. The browser frontend has a similar configuration option.
 
+### Asynchronous Native Methods
+It's fairly straightforward to write a doppio native method that invokes asynchronous browser functionality:
+
+1. Put the doppio thread invoking your native method into the `ASYNC_WAITING` state.
+2. Perform the desired operation.
+3. When your operation completes, invoke the doppio thread's `asyncReturn` function with the function's return value (if any), which will resume the thread with the specified return valu.
+
+Here's an example that 'sleeps' the thread for 50 milliseconds:
+
+```
+// Native methods can pull in doppio modules using 'require' and the path to the module.
+// Even if you already have RequireJS or some other module system included on the page,
+// this will work as we evaluate your native methods in an environment with our own
+// `require` function.
+var enums = require('./src/enums');
+registerNatives({
+  'classes/util/Test': {
+    'sleep50()V': function(thread) {
+      // This informs the thread to ignore the return value from this JavaScript function.
+      thread.setStatus(enums.ThreadStatus.ASYNC_WAITING);
+      // Sleep for 50 milliseconds.
+      setTimeout(function() {
+        // Wake up the thread by returning from this method.
+        thread.asyncReturn();
+      }, 50);
+    }
+  }
+});
+```
+
+While this doppio thread is waiting for your sleep operation to complete, other doppio threads may run.
+
 ### Troubleshooting
 
 If the above instructions aren't enough to get your native running, try looking at other native method implementations in `src/natives/*.ts`.
