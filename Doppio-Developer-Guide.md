@@ -29,13 +29,13 @@ class Test {
 doppio ships with a utility called `doppioh`, which we liken to the official [`javah`](http://docs.oracle.com/javase/7/docs/technotes/tools/windows/javah.html). If you are in the parent directory of `classes`, you can point it as your compiled class file `classes/util/Test.class` to generate a native method stub like so:
 
 ```
-./doppioh -classpath . -d natives classes/util/Test.class
+./doppioh -classpath . -d natives classes/util/Test
 ```
 
 The above command will create the file `natives/classes_util_Test.js` with a stub for the native method `addTwo`. If you want to write your native methods in TypeScript, you can do that too, but you'll need to point it to a directory with doppio interface definitions for typing purposes:
 
 ```
-./doppioh -classpath . -typescript build/dev-cli -d natives classes/util/Test.class
+./doppioh -classpath . -typescript build/dev-cli -d natives classes/util/Test
 ```
 
 You can also generate native method stubs for an *entire package*, e.g. `java.lang`:
