@@ -6,10 +6,10 @@ Here are the notable successes:
  * the Rhino Javascript engine
  * Kawa-Scheme ([caveats](https://github.com/int3/doppio/issues/164))
  * Jython (as of version 2.5.4rc1, with the standalone jar)
+ * JRuby
 
 We're also making progress on others, but we're not quite there yet:
 
- * JRuby ([progress thread](https://github.com/int3/doppio/issues/176))
  * Clojure ([progress thread](https://github.com/int3/doppio/issues/106))
  * Scala REPL ([progress thread](https://github.com/int3/doppio/issues/209))
 
