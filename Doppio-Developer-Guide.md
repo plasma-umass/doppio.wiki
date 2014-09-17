@@ -150,7 +150,7 @@ For example, you might do the following to set up temporary storage at `/tmp`, s
   </script>
 ```
 
-BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and cloud storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
+BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and butt storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
 
 ### Step 2: Invoking the JVM
 First, make sure you include `doppio.js` on your webpage:
@@ -163,8 +163,8 @@ When you want to invoke the JVM, you can do so through a *command-line style* in
 
 ```{javascript}
 new doppio.JVM({
-    // Path to the Java Class Library (JCL), e.g. /sys/vendor/classes
-    jclPath: string,
+    // Paths to the Java Class Library (JCL) and other essential system classes, e.g. [/sys/vendor/classes]
+    bootstrapClasspath: string[],
     // Non-JCL paths on the class path, e.g. [/path/to/my/classes]
     classpath: string[],
     // Path to JAVA_HOME, e.g. /sys/vendor/java_home
@@ -193,8 +193,8 @@ doppio.javaCli.java(
   ['-classpath', 'classes', 'classes.mypackage.MyClass', '43'],
 // Essential JVM information.
 {
-  // Path to the Java Class Library, e.g. /sys/vendor/classes
-  jclPath: string,
+  // Path to the Java Class Library and other essential system classes, e.g. [/sys/vendor/classes]
+  bootstrapClasspath: string[],
   // Path to Java home, e.g. /sys/vendor/java_home
   javaHomePath: string,
   // Path in the file system to extract zip files, e.g. /tmp
