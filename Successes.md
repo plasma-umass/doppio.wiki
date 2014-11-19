@@ -3,10 +3,11 @@ As Doppio gets more feature-complete, we've been able to get more major Java app
 Here are the notable successes:
 
  * the Sun Java compiler (`javac`) and disassembler (`javap`)
- * the Rhino Javascript engine
+ * the Rhino JavaScript engine
  * Kawa-Scheme ([caveats](https://github.com/int3/doppio/issues/164))
  * Jython (as of version 2.5.4rc1, with the standalone jar)
  * JRuby
+ * Armed Bear Common Lisp
 
 We're also making progress on others, but we're not quite there yet:
 
