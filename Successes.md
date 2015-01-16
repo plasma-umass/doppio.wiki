@@ -4,7 +4,7 @@ Here are the notable successes:
 
  * the Sun Java compiler (`javac`) and disassembler (`javap`)
  * the Rhino JavaScript engine
- * Kawa-Scheme ([caveats](https://github.com/int3/doppio/issues/164))
+ * Kawa-Scheme
  * Jython (as of version 2.5.4rc1, with the standalone jar)
  * JRuby
  * Armed Bear Common Lisp
