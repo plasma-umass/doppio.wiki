@@ -40,7 +40,7 @@ The above command will create the file `natives/classes_util_Test.js` with a stu
 
 You can also generate native method stubs for an *entire package*, e.g. `java.lang`:
 ```
-./doppioh -classpath vendor/classes -d natives java.lang
+./doppioh -classpath vendor/java_home/classes -d natives java.lang
 ```
 
 ... which will define the file `natives/java_lang.js`.
@@ -124,7 +124,7 @@ Follow the instructions in `README.md` to clone and build a `release` version of
 
 * `./doppio.js`: The actual fully-built doppio library.
 * `./src/natives/*.js`: Doppio's native methods. It dynamically loads these from the file system at runtime, much like `class` files.
-* `./vendor/classes`: The Java Class Library.
+* `./vendor/java_home/classes`: The Java Class Library.
 * `./vendor/java_home`: Doppio's Java Home. Some of the Java Class Library classes rely on files in here (for e.g. locale information).
 
 ### Step 1: Include and set up BrowserFS
@@ -163,7 +163,7 @@ When you want to invoke the JVM, you can do so through a *command-line style* in
 
 ```{javascript}
 new doppio.JVM({
-    // Paths to the Java Class Library (JCL) and other essential system classes, e.g. [/sys/vendor/classes]
+    // Paths to the Java Class Library (JCL) and other essential system classes, e.g. [/sys/vendor/java_home/classes]
     bootstrapClasspath: string[],
     // Non-JCL paths on the class path, e.g. [/path/to/my/classes]
     classpath: string[],
@@ -193,7 +193,7 @@ doppio.javaCli.java(
   ['-classpath', 'classes', 'classes.mypackage.MyClass', '43'],
 // Essential JVM information.
 {
-  // Path to the Java Class Library and other essential system classes, e.g. [/sys/vendor/classes]
+  // Path to the Java Class Library and other essential system classes, e.g. [/sys/vendor/java_home/classes]
   bootstrapClasspath: string[],
   // Path to Java home, e.g. /sys/vendor/java_home
   javaHomePath: string,
