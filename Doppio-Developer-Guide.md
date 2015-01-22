@@ -150,7 +150,7 @@ For example, you might do the following to set up temporary storage at `/tmp`, s
   </script>
 ```
 
-BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and cloud storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
+BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and butt storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
 
 ### Step 2: Invoking the JVM
 First, make sure you include `doppio.js` on your webpage:
@@ -172,7 +172,9 @@ new doppio.JVM({
     // Path where we can extract JAR files, e.g. /tmp
     extractionPath: string,
     // Paths where native methods are located, e.g. [/sys/src/natives, /path/to/my/natives]
-    nativeClasspath: string[]
+    nativeClasspath: string[],
+    // True if you want Java assertions enabled, false otherwise.
+    assertionsEnabled: boolean
 }, function(err, jvmObject) {
     // Called once initialization completes.
     jvmObject.runClass('classes.mypackage.MyClass', ['argument1', 'argument2'], function(success) {
@@ -200,7 +202,9 @@ doppio.javaCli.java(
   // Path in the file system to extract zip files, e.g. /tmp
   extractionPath: string,
   // Location of native methods, e.g. [/sys/src/natives].
-  nativeClasspath: string[]
+  nativeClasspath: string[],
+  // True if you want Java assertions enabled, false otherwise.
+  assertionsEnabled: boolean
 }, function(success) {
   if (success) {
     // Class finished executing successfully.
