@@ -23,7 +23,7 @@ add(5, 4); // Returns 9
 
 However, JavaScript does not prevent you from calling `add` with non-numbers:
 
-```
+```{javascript}
 add("hey", [1, 2, 4]); // Returns 'hey1,2,4'
 ```
 
