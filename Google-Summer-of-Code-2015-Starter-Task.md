@@ -17,7 +17,55 @@ Before doing anything, you should install the following items:
 
 * [**Node v0.12**](http://nodejs.org) (Note: The current bleeding-edge version of Doppio is incompatible with v0.10.)
   * We use Node to build Doppio/DoppioJVM. In addition, DoppioJVM can run on the command line using Node, which is useful during development.
-* [**Atom Editor**](https://atom.io)
-  * The GitHub Atom editor has cross-platform integration with the TypeScript compiler, which gives you autocomplete and compiler feedback if you make a mistake.
+* [Java JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+* Git
 
+You'll also need to install the following Node modules globally:
 
+```
+npm install -g grunt-cli bower
+```
+
+## Fork the Repository
+
+You'll be adding a new native method for DoppioJVM in this tutorial and contributing your changes back. You'll use a *pull request* to contribute your changes back, which means you'll need to *fork* our repository first.
+
+[Click here to fork the Doppio repository.](https://github.com/plasma-umass/doppio/fork)
+
+You'll make modifications to your fork, and then create a pull request from your fork to our main version of the repository to integrate your changes.
+
+## Build Doppio
+
+Clone your fork, and switch to the `new-objects` branch. This is the current branch that we are developing in:
+
+```
+git clone https://github.com/yourusername/doppio
+cd doppio
+git checkout new-objects
+```
+
+Then, install the needed Node and Bower dependencies:
+
+```
+npm install
+bower install
+```
+
+Finally, build Doppio/DoppioJVM:
+
+```
+grunt release-cli
+```
+
+When complete, you can run doppio using `./doppio` (or, if in Windows, `doppio.bat`):
+
+```
+$ ./doppio
+Usage: node build/release-cli/console/runner.js [flags]  /path/to/classfile [args for main()]
+    -classpath, -cp           JVM classpath, "path1:...:pathN"
+    -D                        set a system property, "name[=value]"
+    -jar                      add JAR to classpath and run its Main-Class (if found)
+    -help, -h                 print this help message
+    -X                        print help on non-standard options
+    -enableassertions, -ea    enable debug assertions
+```
