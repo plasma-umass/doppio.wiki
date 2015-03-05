@@ -112,8 +112,8 @@ Your task is to:
 4. Open a pull request with the fix.
 5. Work with Doppio developers until your fix is ready to be merged.
 
-Unimplemented native methods are easy to identify, because we've added boilerplate code that throws an `UnsatisfiedLinkError`. For example, [we haven't implemented `StrictMath.hypot`.](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_lang.ts#L911). 
+Unimplemented native methods are easy to identify, because we've added boilerplate code that throws an `UnsatisfiedLinkError`. For example, [we haven't implemented `StrictMath.hypot`.](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_lang.ts#L911). Search around for a native method that does this, and see if it's something you might be able to implement! We recommend that you [look at the source code for OpenJDK8](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes), which often contains comments that describe what each native method does.
 
 Our tests simply print out information, and compare the output from a native JVM and DoppioJVM. So your test code should print out data that indicates whether or not your code is working properly.
 
-We've written a guide to writing native methods, but it is outdated. The `new-objects` branch you will be working in uses a new object format.
+If you have any specific questions, feel free to [email our mailing list](https://groups.google.com/forum/?fromgroups#!forum/plasma-umass-gsoc) or drop into IRC at #plasma-umass@irc.freenode.net.
