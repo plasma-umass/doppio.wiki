@@ -7,11 +7,15 @@ This document will walk you through setting up a development environment for Dop
 
 In this document, we will get you up and running with DoppioJVM, and will walk you through writing your first pull request.
 
-## Background Information
+## Getting Started with Doppio
+
+First, let's get Doppio up and running.
+
+### Background Information
 
 If you have never programmed in TypeScript before, you should read our [[TypeScript Background Information]] article.
 
-## Prerequisites
+### Prerequisites
 
 Before doing anything, you should install the following items:
 
@@ -26,7 +30,7 @@ You'll also need to install the following Node modules globally:
 npm install -g grunt-cli bower
 ```
 
-## Fork the Repository
+### Fork the Repository
 
 You'll be adding a new native method for DoppioJVM in this tutorial and contributing your changes back. You'll use a *pull request* to contribute your changes back, which means you'll need to *fork* our repository first.
 
@@ -34,7 +38,7 @@ You'll be adding a new native method for DoppioJVM in this tutorial and contribu
 
 You'll make modifications to your fork, and then create a pull request from your fork to our main version of the repository to integrate your changes.
 
-## Build Doppio
+### Build Doppio
 
 Clone your fork, and switch to the `new-objects` branch. This is the current branch that we are developing in:
 
@@ -86,4 +90,4 @@ $ ./doppio Test
 Hello World!
 ```
 
-## Native Methods
+## Starter Task: Write a Missing Native Method
