@@ -133,7 +133,7 @@ We recommend that you write a failing test first before implementing the native 
 
 #### Write the native method
 
-Once you've written your tests, write the native method. If you've installed the GitHub Atom editor and the plugins we suggestion, you'll get autocomplete suggestions while writing your code.
+Once you've written your tests, write the native method. If you've installed the GitHub Atom editor and the plugins we suggested, you'll get autocomplete suggestions while writing your code.
 
 #### Questions?
 
