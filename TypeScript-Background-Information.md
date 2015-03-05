@@ -72,3 +72,35 @@ example.ts(6,5): error TS2345: Argument of type 'string' is not assignable to pa
 These error messages prevent you from writing incorrect JavaScript programs, and save you a lot of debugging time.
 
 ### TypeScript Classes
+
+TypeScript lets you define classes, much like other programming languages like Java or C#. [JavaScript itself is getting classes in the next version of JavaScript](http://javascriptplayground.com/blog/2014/07/introduction-to-es6-classes-tutorial/), and TypeScript classes aim to mirror JavaScript classes in syntax and function.
+
+Let's walk through a simple example. 
+
+```{typescript}
+class Animal {
+  private numberOfLegs: number;
+
+  constructor(numberOfLegs: number) {
+    this.numberOfLegs = numberOfLegs;
+  }
+
+  public getNumberOfLegs(): number { return this.numberOfLegs; }
+
+  public makeNoise(): string { return "Silence"; }
+}
+
+class Dog extends Animal {
+  constructor() {
+    super(4); // Dogs have 4 legs.
+  }
+
+  public makeNoise(): string { return "Woof!"; }
+}
+
+var myDog = new Dog();
+var myAnimal = new Animal();
+
+console.log(myDog.makeNoise()); // "Woof!"
+console.log(myAnimal.makeNoise()); // "Silence"
+```
