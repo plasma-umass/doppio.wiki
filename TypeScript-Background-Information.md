@@ -135,3 +135,23 @@ var iAnimalLiteral: IAnimal = {
 Note that we aren't *explicitly* declaring the return type of `makeNoise` and `getNumberOfLegs` on `iAnimalLiteral`. TypeScript performs *type inference*, which means it uses the program's source code to automatically determine (infer) type annotations. For example, it sees that `makeNoise` returns "Moo!", so it infers a return type of string!
 
 However, type inference is not always correct. It is generally good programming practice to add explicit annotations to most of your code.
+
+### Misc Cool Stuff
+
+TypeScript has *lambdas*, which are short one-statement functions that it uses for the function's return value:
+
+```{typescript}
+// Prints "[ 5, 6, 8 ]"
+console.log([1, 2, 4, "foo"].filter((item: any) => typeof item === "number").map((item: number) => item + 4));
+```
+
+TypeScript has *template strings*, which make it easy to construct print statements:
+
+```{typescript}
+// A backtick (`) indicates the start and end of a template string. ${} encloses TypeScript code,
+// which is evaluated and injected into the string.
+console.log(`The current time is ${new Date()}.`);
+// Prints "The current time is Thu Mar 05 2015 14:41:29 GMT-0500 (EST)."
+```
+
+And so much more!
