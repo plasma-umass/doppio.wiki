@@ -114,8 +114,27 @@ Your task is to:
 4. Open a pull request with the fix.
 5. Work with Doppio developers until your fix is ready to be merged.
 
+#### Find an unimplemented native method
+
 Unimplemented native methods are easy to identify, because we've added boilerplate code that throws an `UnsatisfiedLinkError`. For example, [we haven't implemented `StrictMath.hypot`.](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_lang.ts#L911). Search around for a native method that does this, and see if it's something you might be able to implement! Once you find a method, we recommend that you [look at the source code for OpenJDK8](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes), which often contains comments that describe what each native method does.
 
-Our tests simply print out information, and compare the output from a native JVM and DoppioJVM. So your test code should print out data that indicates whether or not your code is working properly.
+#### Write a test
+
+Any `*.java` file in `classes/test` are automatically added to our test suite. You can run our test suite with `grunt test`.
+
+If you want to run a single test, then:
+
+1. Compile a release version of DoppioJVM with `grunt release-cli`
+2. Run the test-runner on the test: `node build/release-cli/console/test_runner.js classes/test/Annotations`
+
+Each test simply prints out information. Our test runner runs each test natively (using the `java` command) and in DoppioJVM (using `doppio`). So your test code should print out data that indicates whether or not your native method is working properly.
+
+We recommend that you write a failing test first before implementing the native method!
+
+#### Write the native method
+
+Once you've written your tests, write the native method. If you've installed the GitHub Atom editor and the plugins we suggestion, you'll get autocomplete suggestions while writing your code.
+
+#### Questions?
 
 If you have any specific questions, feel free to [email our mailing list](https://groups.google.com/forum/?fromgroups#!forum/plasma-umass-gsoc) or drop into IRC at #plasma-umass@irc.freenode.net.
