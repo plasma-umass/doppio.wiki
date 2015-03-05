@@ -98,9 +98,14 @@ class Dog extends Animal {
   public makeNoise(): string { return "Woof!"; }
 }
 
-var myDog = new Dog();
-var myAnimal = new Animal();
+function printInfo(animal: Animal) {
+  console.log(animal.makeNoise());
+  console.log("Number of legs: " + animal.getNumberOfLegs());
+}
 
-console.log(myDog.makeNoise()); // "Woof!"
-console.log(myAnimal.makeNoise()); // "Silence"
+var myDog = new Dog();
+var myAnimal = new Animal(22);
+
+printInfo(myDog); // "Woof!" "Number of legs: 4"
+printInfo(myAnimal); // "Silence" "Number of legs: 22"
 ```
