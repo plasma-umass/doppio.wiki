@@ -1,8 +1,41 @@
-
-
 Doppio is written in [TypeScript](http://www.typescriptlang.org), which is like JavaScript but with *type annotations*. Type annotations describe the types of function arguments, return values, and variables. TypeScript uses these annotations to check that your program is not doing anything illegal.
 
-For example, in JavaScript, the following function adds two numbers:
+## Installing TypeScript.
+
+Install [NodeJS](http://nodejs.org), and then install TypeScript from the command line:
+
+```
+npm install -g typescript
+```
+
+## "Hello World"
+
+Open up your favorite text editor, and type in the following:
+
+```{typescript}
+console.log("Hello World!");
+``
+
+Save the file as `hello.ts`, and compile it to JavaScript:
+
+```
+$ tsc hello.ts
+```
+
+`tsc`, the <b>T</b>ype<b>S</b>cript <b>C</b>ompiler, will compile the TypeScript file into JavaScript (`hello.js`). Now you can run the JavaScript file in Node:
+
+```
+$ node hello.js
+Hello World!
+```
+
+If you look at `hello.js`, you'll notice it's identical to `hello.ts`! That's because TypeScript is nearly identical to JavaScript, except with *type annotations*, which we will discuss next.
+
+## Introduction to Type Annotations
+
+TypeScript uses type annotations to verify that your program isn't doing anything illegal. Let's walk through a simple example.
+
+In JavaScript, we can write the following function to add two numbers:
 
 ```{javascript}
 function add(num1, num2) {
@@ -12,7 +45,7 @@ function add(num1, num2) {
 add(5, 4); // Returns 9
 ```
 
-However, JavaScript does not prevent you from calling `add` with non-numbers:
+However, JavaScript does not prevent you from calling `add` with non-numbers, which can result in unpredictable results:
 
 ```{javascript}
 add("hey", [1, 2, 4]); // Returns 'hey1,2,4'
@@ -26,14 +59,16 @@ function add(num1: number, num2: number): number {
 }
 
 add(5, 4); // Returns 9.
-add("hey", [1, 2, 4]); // (6,5): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+add("hey", [1, 2, 4]); // Those aren't numbers!
 ```
 
-Once you've fixed your issue and the program compiles without issue, TypeScript will produce the following JavaScript file without the type annotations:
+If you put the above example into a file named `example.ts` and compile it, you'll get an error:
 
-```{javascript}
-function add(num1, num2) {
-    return num1 + num2;
-}
-add(5, 4); // Returns 9.
 ```
+$ tsc example.ts
+example.ts(6,5): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+```
+
+These error messages prevent you from writing incorrect JavaScript programs, and save you a lot of debugging time.
+
+### TypeScript Classes
