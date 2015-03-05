@@ -92,6 +92,28 @@ Hello World!
 
 ## Starter Task: Write a Missing Native Method
 
-Your starter task is to write a missing *native method* from the Java Class Library for DoppioJVM. Native methods are normally written in C/C++, but in DoppioJVM they are written in TypeScript. These methods interact with native resources that cannot normally be accessed from within Java.
+Your starter task is to write a missing *native method* from the Java Class Library for DoppioJVM.  First, we will introduce native methods. Then, we will detail the starter task.
 
-For example, when you write a Java program that opens a file, it will eventually call `FileInputStream.open`, which [is marked `native` in the source code](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/io/FileInputStream.java#l179). DoppioJVM implements `FileInputStream.open` [in `src/natives/java_io.ts`](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_io.ts#L92). (Note that DoppioJVM uses the JDK from Ubuntu, which sometimes renames methods; here, `open` was renamed to `open0`.)
+### Introduction to Native Methods
+
+Native methods are normally written in C/C++, but in DoppioJVM they are written in TypeScript. These methods interact with native resources that cannot normally be accessed from within Java.
+
+For example, when you write a Java program that reads a file, it will eventually need to call `FileInputStream.open`, which [is marked `native` in the source code](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/io/FileInputStream.java#l179). DoppioJVM implements `FileInputStream.open` [in `src/natives/java_io.ts`](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_io.ts#L92). (Note that DoppioJVM uses the JDK from Ubuntu, which sometimes renames methods; here, `open` was renamed to `open0`.)
+
+Many native methods are much simpler than `FileInputStream.open`, such as [`java.lang.StrictMath.sin`](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_lang.ts#L830).
+
+### Task Details
+
+Your task is to:
+
+1. Find a native method that DoppioJVM does not implement.
+2. Add a test to `classes.tests` or change an existing test to make it test the missing native method.
+3. Implement the native method so that DoppioJVM passes your new test.
+4. Open a pull request with the fix.
+5. Work with Doppio developers until your fix is ready to be merged.
+
+Unimplemented native methods are easy to identify, because we've added boilerplate code that throws an `UnsatisfiedLinkError`. For example, [we haven't implemented `StrictMath.hypot`.](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_lang.ts#L911). 
+
+Our tests simply print out information, and compare the output from a native JVM and DoppioJVM. So your test code should print out data that indicates whether or not your code is working properly.
+
+We've written a guide to writing native methods, but it is outdated. The `new-objects` branch you will be working in uses a new object format.
