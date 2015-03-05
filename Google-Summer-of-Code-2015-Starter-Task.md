@@ -69,3 +69,21 @@ Usage: node build/release-cli/console/runner.js [flags]  /path/to/classfile [arg
     -X                        print help on non-standard options
     -enableassertions, -ea    enable debug assertions
 ```
+
+You can write and run Java programs using Doppio, e.g.:
+
+```{java}
+class Test {
+  public static void main(String[] args) {
+    System.out.println("Hello World!");
+  }
+}
+```
+
+```
+$ javac Test.java
+$ ./doppio Test
+Hello World!
+```
+
+## Native Methods
