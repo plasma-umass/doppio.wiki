@@ -30,6 +30,8 @@ You'll also need to install the following Node modules globally:
 npm install -g grunt-cli bower
 ```
 
+We also recommend that you install the [GitHub Atom editor](https://atom.io/), and install the `atom-typescript` and `autocomplete plus` plugins. This setup will give you intelligent autocomplete using TypeScript's type annotations, which is invaluable when working in a complex project like Doppio!
+
 ### Fork the Repository
 
 You'll be adding a new native method for DoppioJVM in this tutorial and contributing your changes back. You'll use a *pull request* to contribute your changes back, which means you'll need to *fork* our repository first.
