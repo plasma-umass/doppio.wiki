@@ -109,3 +109,29 @@ var myAnimal = new Animal(22);
 printInfo(myDog); // "Woof!" "Number of legs: 4"
 printInfo(myAnimal); // "Silence" "Number of legs: 22"
 ```
+
+Like in Java, classes can also have *static* fields and methods, but to keep this introduction brief we won't discuss them here.
+
+### TypeScript Interfaces
+
+TypeScript also has interfaces, which describes functions and properties on objects:
+
+```
+interface IAnimal {
+  makeNoise(): string;
+  getNumberOfLegs(): number;
+}
+
+// From our previous example, Dogs are IAnimals.
+var iAnimalInstance: IAnimal = new Dog();
+
+// We can construct an IAnimal out of nothing. These are called object literals in JavaScript.
+var iAnimalLiteral: IAnimal = {
+  makeNoise: function() { return "Moo!"; },
+  getNumberOfLegs: function() { return 4; }
+};
+```
+
+Note that we aren't *explicitly* declaring the return type of `makeNoise` and `getNumberOfLegs` on `iAnimalLiteral`. TypeScript performs *type inference*, which means it uses the program's source code to automatically determine (infer) type annotations. For example, it sees that `makeNoise` returns "Moo!", so it infers a return type of string!
+
+However, type inference is not always correct. It is generally good programming practice to add explicit annotations to most of your code.
