@@ -51,7 +51,7 @@ npm install
 bower install
 ```
 
-Finally, build Doppio/DoppioJVM:
+Finally, build Doppio/DoppioJVM (**NOTE**: This will download ~40MB of files!):
 
 ```
 grunt release-cli
