@@ -14,7 +14,7 @@ Open up your favorite text editor, and type in the following:
 
 ```{typescript}
 console.log("Hello World!");
-``
+```
 
 Save the file as `hello.ts`, and compile it to JavaScript:
 
