@@ -91,3 +91,7 @@ Hello World!
 ```
 
 ## Starter Task: Write a Missing Native Method
+
+Your starter task is to write a missing *native method* from the Java Class Library for DoppioJVM. Native methods are normally written in C/C++, but in DoppioJVM they are written in TypeScript. These methods interact with native resources that cannot normally be accessed from within Java.
+
+For example, when you write a Java program that opens a file, it will eventually call `FileInputStream.open`, which [is marked `native` in the source code](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/io/FileInputStream.java#l179). DoppioJVM implements `FileInputStream.open` [in `src/natives/java_io.ts`](https://github.com/plasma-umass/doppio/blob/new-objects/src/natives/java_io.ts#L92). (Note that DoppioJVM uses the JDK from Ubuntu, which sometimes renames methods; here, `open` was renamed to `open0`.)
