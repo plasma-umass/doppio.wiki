@@ -1,5 +1,7 @@
 Doppio is written in [TypeScript](http://www.typescriptlang.org), which is like JavaScript but with *type annotations*. Type annotations describe the types of function arguments, return values, and variables. TypeScript uses these annotations to check that your program is not doing anything illegal.
 
+This page will introduce you to TypeScript, and how it is subtly different from JavaScript.
+
 ## Installing TypeScript.
 
 Install [NodeJS](http://nodejs.org), and then install TypeScript from the command line:
