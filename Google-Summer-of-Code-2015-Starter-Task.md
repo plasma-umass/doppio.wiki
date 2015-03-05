@@ -1,7 +1,7 @@
 If you're potentially interested in working on Doppio for Google Summer of Code, then you're at the right wiki page!
 
-* If you were interested in our idea involving network sockets, read on.
-* If you were interested in the Python Interpreter, click here (**TODO: Write that page.**).
+* If you were interested in our idea involving network sockets (or want to do something with DoppioJVM), read on.
+* If you were interested in the Python Interpreter, [click here](https://github.com/plasma-umass/Ninia/wiki/Google-Summer-of-Code-2015-Starter-Task).
 
 This document will walk you through setting up a development environment for Doppio, building Doppio and DoppioJVM, adding a native method to DoppioJVM, and opening up a pull request.
 
