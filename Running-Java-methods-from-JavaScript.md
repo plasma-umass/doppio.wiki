@@ -112,5 +112,3 @@ jvmObject.getSystemClassLoader().initializeClass(jvmObject.firstThread, 'LSimple
 ```
 
 Now when you open `http://localhost:8080` browser alerts message "Hello from Java.". 
-
-That's done.
