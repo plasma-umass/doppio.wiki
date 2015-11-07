@@ -4,10 +4,12 @@ Here are the notable successes:
 
  * the Sun Java compiler (`javac`) and disassembler (`javap`)
  * the Rhino JavaScript engine
+ * the Nashorn JavaScript Engine
  * Kawa-Scheme
  * Jython (as of version 2.5.4rc1, with the standalone jar)
  * JRuby
  * Armed Bear Common Lisp
+ * Groovy
 
 We're also making progress on others, but we're not quite there yet:
 
