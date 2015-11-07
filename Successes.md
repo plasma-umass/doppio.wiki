@@ -10,10 +10,10 @@ Here are the notable successes:
  * JRuby
  * Armed Bear Common Lisp
  * Groovy
+ * Clojure
 
 We're also making progress on others, but we're not quite there yet:
 
- * Clojure ([progress thread](https://github.com/int3/doppio/issues/106))
  * Scala REPL ([progress thread](https://github.com/int3/doppio/issues/209))
 
 If you can run some other significant Java program in Doppio, add it to the list!
