@@ -1,4 +1,4 @@
-So you want to hack on doppio: maybe to integrate it into your project more closely, or to add support for JVM features that are currently busted, or whatever your heart desires. Start here to save yourself a lot of head-scratching.
+So you want to hack on DoppioJVM: maybe to integrate it into your project more closely, or to add support for JVM features that are currently busted, or whatever your heart desires. Start here to save yourself a lot of head-scratching.
 
 **Contents**:
  * [Adding Native Methods](https://github.com/int3/doppio/wiki/Doppio-Developer-Guide#adding-native-methods-using-doppioh)
@@ -26,17 +26,21 @@ class Test {
 ```
 
 ### Step 2
-doppio ships with a utility called `doppioh`, which we liken to the official [`javah`](http://docs.oracle.com/javase/7/docs/technotes/tools/windows/javah.html). If you are in the parent directory of `classes`, you can point it as your compiled class file `classes/util/Test.class` to generate a native method stub like so:
+DoppioJVM ships with a utility called `doppioh`, which we liken to the official [`javah`](http://docs.oracle.com/javase/7/docs/technotes/tools/windows/javah.html). Simply point it to a compiled class file `classes/util/Test.class` to generate a native method stub like so:
 
 ```
 ./doppioh -classpath . -d natives classes/util/Test
 ```
 
-The above command will create the file `natives/classes_util_Test.js` with a stub for the native method `addTwo`. If you want to write your native methods in TypeScript, you can do that too, but you'll need to point it to a directory with doppio interface definitions for typing purposes:
+The above command will create the file `natives/classes_util_Test.js` with a stub for the native method `addTwo`. If you want to write your native methods in TypeScript, you can do that too:
 
 ```
-./doppioh -classpath . -typescript build/dev-cli -d natives classes/util/Test
+./doppioh -classpath . -ts -d natives classes/util/Test
 ```
+
+That command will create `natives/classes_util_Test.ts`, and a `JVMTypes.d.ts` containing type information for all of the JVM types it needs. It will depend on the `doppiojvm` NPM module, which the TypeScript compiler will automatically grab type information from if you have it installed as a dependency.
+
+If you want to specify a custom path to the `doppiojvm` module, simply pass in `-doppiojvm-path path/to/doppiojvm.ts`.
 
 You can also generate native method stubs for an *entire package*, e.g. `java.lang`:
 ```
@@ -74,28 +78,25 @@ registerNatives({
 ```
 
 ### Step 4
-Now that you have a new native defined, you'll need to make sure that `doppio` can find it at runtime. With the Node frontend, specify the directories with the `-Xnative-classpath` option, delimited by colons (`:`), much like the regular classpath. The browser frontend has a similar configuration option.
+Now that you have a new native defined, you'll need to make sure that DoppioJVM can find it at runtime. With the Node frontend, specify the directories with the `-Xnative-classpath` option, delimited by colons (`:`), much like the regular classpath. The browser frontend has a similar configuration option.
 
 ### Asynchronous Native Methods
-It's easy to write a doppio native method that invokes asynchronous browser functionality:
+It's easy to write a DoppioJVM native method that invokes asynchronous browser functionality:
 
-1. Put the doppio thread invoking your native method into the `ASYNC_WAITING` state.
+1. Put the DoppioJVM thread invoking your native method into the `ASYNC_WAITING` state.
 2. Perform the desired operation.
-3. When your operation completes, invoke the doppio thread's `asyncReturn` function with the function's return value (if any), which will resume the thread with the specified return value.
+3. When your operation completes, invoke the thread's `asyncReturn` function with the function's return value (if any), which will resume the thread with the specified return value.
 
 Here's an example that 'sleeps' the thread for 50 milliseconds:
 
 ```
-// Native methods can pull in doppio modules using 'require' and the path to the module.
-// Even if you already have RequireJS or some other module system included on the page,
-// this will work as we evaluate your native methods in an environment with our own
-// `require` function.
-var enums = require('./src/enums');
+// Native methods can reference DoppioJVM modules from the DoppioJVM global variable.
+var ThreadStatus = DoppioJVM.VM.Enums.ThreadStatus;
 registerNatives({
   'classes/util/Test': {
     'sleep50()V': function(thread) {
       // This informs the thread to ignore the return value from this JavaScript function.
-      thread.setStatus(enums.ThreadStatus.ASYNC_WAITING);
+      thread.setStatus(ThreadStatus.ASYNC_WAITING);
       // Sleep for 50 milliseconds.
       setTimeout(function() {
         // Wake up the thread by returning from this method.
@@ -106,7 +107,7 @@ registerNatives({
 });
 ```
 
-While this doppio thread is waiting for your sleep operation to complete, other doppio threads may run.
+While this DoppioJVM thread is waiting for your sleep operation to complete, other DoppioJVM threads may run.
 
 ### Troubleshooting
 
@@ -114,22 +115,21 @@ If the above instructions aren't enough to get your native running, try looking 
 These contain examples of how to do all sorts of tricky things, like getting/setting fields on objects,
 converting between JVM and Javascript strings, working with `long` integers, and more.
 
-## Plugging doppio into a Frontend
+## Plugging DoppioJVM into a Frontend
 
-As a full-featured JVM, doppio requires a number of files available at runtime to run properly. This guide will show you how to configure your environment to run doppio on your webpage.
+As a full-featured JVM, DoppioJVM requires a number of files available at runtime to run properly. This guide will show you how to configure your environment to run DoppioJVM on your webpage.
 
 ### Step 0: Build `doppio.js`
 
-Follow the instructions in `README.md` to clone and build a `release` version of doppio. You will need the following files from the `build/release` directory when you deploy `doppio`:
+Follow the instructions in `README.md` to clone and build a `release` version of DoppioJVM. You will need the following files from the `build/release` directory when you deploy DoppioJVM:
 
 * `./doppio.js`: The actual fully-built doppio library.
-* `./src/natives/*.js`: Doppio's native methods. It dynamically loads these from the file system at runtime, much like `class` files.
-* `./vendor/java_home/classes`: The Java Class Library.
-* `./vendor/java_home`: Doppio's Java Home. Some of the Java Class Library classes rely on files in here (for e.g. locale information).
+* `./src/natives/*.js`: DoppioJVM's native methods. It dynamically loads these from the file system at runtime, much like `class` files.
+* `./vendor/java_home`: DoppioJVM's Java Home, which contains important classes and data files for the JVM to function.
 
 ### Step 1: Include and set up BrowserFS
 
-doppio requires the in-browser filesystem, [BrowserFS](https://github.com/jvilk/BrowserFS). Include it on your webpage before `doppio.js`, and ensure that you have the files described above included somewhere in the file system (most likely, you will set up an `XmlHttpRequest` file system that pulls in files via downloads).
+DoppioJVM requires the in-browser filesystem, [BrowserFS](https://github.com/jvilk/BrowserFS). Include it on your webpage before `doppio.js`, and ensure that you have the files described above included somewhere in the file system (most likely, you will set up an `XmlHttpRequest` file system that pulls in files via downloads). You can download the latest version [here](https://github.com/jvilk/BrowserFS/releases).
 
 For example, you might do the following to set up temporary storage at `/tmp`, system files at `/sys`, and writable storage at `/home`:
 ```
@@ -150,7 +150,7 @@ For example, you might do the following to set up temporary storage at `/tmp`, s
   </script>
 ```
 
-BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and cloud storage like Dropbox. Doppio is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
+BrowserFS also supports a wide variety of browser-local storage technologies, including HTML5 and IndexedDB, and cloud storage like Dropbox. DoppioJVM is able to read files, classes, and native methods from any of these storage mediums through BrowserFS.
 
 ### Step 2: Invoking the JVM
 First, make sure you include `doppio.js` on your webpage:
@@ -163,9 +163,10 @@ When you want to invoke the JVM, you can do so through a *command-line style* in
 
 ```{javascript}
 new doppio.JVM({
-    // Paths to the Java Class Library (JCL) and other essential system classes, e.g. [/sys/vendor/java_home/classes]
+    // Paths to the Java Class Library (JCL), e.g. [/sys/vendor/java_home/classes]
     bootstrapClasspath: string[],
     // Non-JCL paths on the class path, e.g. [/path/to/my/classes]
+    // These can be JAR files.
     classpath: string[],
     // Path to JAVA_HOME, e.g. /sys/vendor/java_home
     javaHomePath: string,
@@ -173,17 +174,28 @@ new doppio.JVM({
     extractionPath: string,
     // Paths where native methods are located, e.g. [/sys/src/natives, /path/to/my/natives]
     nativeClasspath: string[],
-    // True if you want Java assertions enabled, false otherwise.
-    assertionsEnabled: boolean
+    // [Optional] True if you want Java assertions enabled, false otherwise.
+    assertionsEnabled: boolean,
+    // [Optional] A map containing any JVM properties you want to set.
+    properties: {[name: string]: string},
+    // A location where the JVM can store temporary files. Defaults to /tmp.
+    // Must be valid for programs that write to temporary files!
+    tmpDir: string
 }, function(err, jvmObject) {
-    // Called once initialization completes.
-    jvmObject.runClass('classes.mypackage.MyClass', ['argument1', 'argument2'], function(success) {
-      if (success) {
+    // Called once initialization completes. Now you can call whatever class or JAR file you want!
+    jvmObject.runClass('classes.mypackage.MyClass', ['argument1', 'argument2'], function(exitCode) {
+      if (exitCode === 0) {
         // Execution terminated successfully
       } else {
         // Execution failed. :(
       }
-    }); 
+    });
+
+    // If you'd rather run a JAR file, you can do that, too! Put the JAR file as the only item in the
+    // classpath, and then:
+    jvmObject.runJar(['argument1, 'argument2'], function(exitCode) {
+      // etc.
+    });
 });
 ```
 
@@ -195,7 +207,7 @@ doppio.javaCli.java(
   ['-classpath', 'classes', 'classes.mypackage.MyClass', '43'],
 // Essential JVM information.
 {
-  // Path to the Java Class Library and other essential system classes, e.g. [/sys/vendor/java_home/classes]
+  // Path to the Java Class Library, e.g. [/sys/vendor/java_home/classes]
   bootstrapClasspath: string[],
   // Path to Java home, e.g. /sys/vendor/java_home
   javaHomePath: string,
@@ -204,9 +216,11 @@ doppio.javaCli.java(
   // Location of native methods, e.g. [/sys/src/natives].
   nativeClasspath: string[],
   // True if you want Java assertions enabled, false otherwise.
-  assertionsEnabled: boolean
-}, function(success) {
-  if (success) {
+  assertionsEnabled: boolean,
+  // Path to use for temporary files. Defaults to /tmp.
+  tmpDir: string
+}, function(exitCode) {
+  if (exitCode === 0) {
     // Class finished executing successfully.
   } else {
     // Execution failed. :(
