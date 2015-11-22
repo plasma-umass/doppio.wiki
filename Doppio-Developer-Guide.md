@@ -194,7 +194,7 @@ new doppio.JVM({
 
     // If you'd rather run a JAR file, you can do that, too! Put the JAR file as the only item in the
     // classpath, and then:
-    jvmObject.runJar(['argument1, 'argument2'], function(exitCode) {
+    jvmObject.runJar(['argument1', 'argument2'], function(exitCode) {
       // etc.
     });
 });
