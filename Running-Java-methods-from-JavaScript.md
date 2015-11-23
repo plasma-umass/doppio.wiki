@@ -106,10 +106,8 @@ jvmObject.getSystemClassLoader().initializeClass(jvmObject.firstThread, 'LSimple
   var m = cls.methodLookup(jvmObject.firstThread, 'hello()Ljava/lang/String;');
   jvmObject.firstThread.runMethod(m, [], function (e, rv) {
     // read rv (returned value) and compile it to regular JavaScript String
-    var message = rv.fields['Ljava/lang/String;value'].array.map(
-      function(c) {return String.fromCharCode(c)}
-    ).join('');
-
+    // toString() will do this easily
+    var message = rv.toString();
     alert(message);
   });
 });
