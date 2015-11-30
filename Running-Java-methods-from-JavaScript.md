@@ -54,7 +54,7 @@ Create a file `doppio-example\index.html`, which will contain all frontend confi
       classpath: ['/sys'],
       javaHomePath: '/sys/vendor/java_home',
       extractionPath: '/tmp',
-      nativeClasspath: ['/sys/src/natives'],
+      nativeClasspath: ['/sys/natives'],
       assertionsEnabled: false
     }, function(err, jvmObject) {
       // here you can use jvmObject as Java Virtual Machine
