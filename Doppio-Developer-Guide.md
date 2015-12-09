@@ -173,7 +173,7 @@ new doppio.JVM({
     javaHomePath: string,
     // Path where we can extract JAR files, e.g. /tmp
     extractionPath: string,
-    // Paths where native methods are located, e.g. [/sys/src/natives, /path/to/my/natives]
+    // Paths where native methods are located, e.g. [/sys/natives, /path/to/my/natives]
     nativeClasspath: string[],
     // [Optional] True if you want Java assertions enabled, false otherwise.
     assertionsEnabled: boolean,
@@ -214,7 +214,7 @@ doppio.javaCli.java(
   javaHomePath: string,
   // Path in the file system to extract zip files, e.g. /tmp
   extractionPath: string,
-  // Location of native methods, e.g. [/sys/src/natives].
+  // Location of native methods, e.g. [/sys/natives].
   nativeClasspath: string[],
   // True if you want Java assertions enabled, false otherwise.
   assertionsEnabled: boolean,
