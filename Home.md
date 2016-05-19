@@ -1,4 +1,4 @@
-First and foremost, read the **[[Doppio Developer Guide]]**!
+DoppioJVM's documentation is now stored [directly in Git](https://github.com/plasma-umass/doppio/tree/master/docs). We are in the process of moving content from this wiki into that folder.
 
 Also check out the [[Successes]] list.
 
